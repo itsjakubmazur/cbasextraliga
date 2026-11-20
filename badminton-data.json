@@ -2700,7 +2700,7 @@
       "tym": "SK Brno Slatina"
     }
   ],
-  "datum": "2026-10-26T20:05:33.346Z",
+  "datum": "2026-11-20T01:34:17.204Z",
   "historicke_rocniky": {
     "2024/25": {
       "konfigurace": {
@@ -22035,6 +22035,16 @@
         {
           "jmeno": "Nyqvist Nella Olivia",
           "pohlavi": "Z"
+        },
+        {
+          "jmeno": "Benírške Štěpán",
+          "pohlavi": "M",
+          "nahradnik": true
+        },
+        {
+          "jmeno": "Cirók Josef",
+          "pohlavi": "M",
+          "nahradnik": true
         },
         {
           "jmeno": "Ehm Adam",
