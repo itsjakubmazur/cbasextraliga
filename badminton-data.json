@@ -2700,7 +2700,7 @@
       "tym": "SK Brno Slatina"
     }
   ],
-  "datum": "2026-11-20T01:34:17.204Z",
+  "datum": "2026-12-06T01:22:34.532Z",
   "historicke_rocniky": {
     "2024/25": {
       "konfigurace": {
@@ -22377,7 +22377,17 @@
           "pohlavi": "Z"
         },
         {
+          "jmeno": "Gregar Jan",
+          "pohlavi": "M",
+          "nahradnik": true
+        },
+        {
           "jmeno": "Ludík Milan",
+          "pohlavi": "M",
+          "nahradnik": true
+        },
+        {
+          "jmeno": "Pecha Karel",
           "pohlavi": "M",
           "nahradnik": true
         }
