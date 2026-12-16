@@ -2700,7 +2700,7 @@
       "tym": "SK Brno Slatina"
     }
   ],
-  "datum": "2026-12-06T01:22:34.532Z",
+  "datum": "2026-12-16T09:03:17.475Z",
   "historicke_rocniky": {
     "2024/25": {
       "konfigurace": {
@@ -22085,6 +22085,12 @@
           "poradiCtyrhra": 1
         },
         {
+          "jmeno": "Slíva Martin",
+          "pohlavi": "M",
+          "poradi": 5,
+          "poradiCtyrhra": 5
+        },
+        {
           "jmeno": "Benišová Petra",
           "pohlavi": "Z"
         },
@@ -22109,11 +22115,6 @@
         },
         {
           "jmeno": "Sagáčik Jakub",
-          "pohlavi": "M",
-          "nahradnik": true
-        },
-        {
-          "jmeno": "Slíva Martin",
           "pohlavi": "M",
           "nahradnik": true
         },
@@ -22480,6 +22481,21 @@
         {
           "jmeno": "Stokfisz Kinga",
           "pohlavi": "Z"
+        },
+        {
+          "jmeno": "Roman Damian",
+          "pohlavi": "M",
+          "nahradnik": true
+        },
+        {
+          "jmeno": "Stoklasová Stella",
+          "pohlavi": "Z",
+          "nahradnik": true
+        },
+        {
+          "jmeno": "Szymonková Nina",
+          "pohlavi": "Z",
+          "nahradnik": true
         }
       ],
       "TJ Sokol Dobruška": [
@@ -22572,6 +22588,11 @@
         },
         {
           "jmeno": "Kňazovčík Johan",
+          "pohlavi": "M",
+          "nahradnik": true
+        },
+        {
+          "jmeno": "Walder Jakub",
           "pohlavi": "M",
           "nahradnik": true
         },
