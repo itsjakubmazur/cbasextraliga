@@ -28,7 +28,9 @@ function normalize(str) {
 function mapRound(roundName) {
   const normalized = normalize(roundName);
   if (!normalized) return null;
-  if (/^\d+$/.test(normalized)) return `${normalized}.`;
+  // "1", ale i "1.kolo" / "1. kolo" (starší ročníky, např. 2024/25)
+  const cislo = normalized.match(/^(\d+)(?:\.?\s*kolo)?$/);
+  if (cislo) return `${cislo[1]}.`;
   return PLAYOFF_ROUND_MAP[normalized] || null;
 }
 

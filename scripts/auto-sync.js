@@ -70,8 +70,9 @@ function matchIdOf(zapas) {
   return parts.length === 3 ? parts[1] : String(zapas.id);
 }
 
-async function syncSoutez(data, soutez, report) {
-  const config = tournamentConfig[soutez];
+// target = objekt se zapasy/tymy/soupisky, do kterého se zapisuje: aktuální
+// ročník (data) nebo archivní (data.historicke_rocniky[x], scripts/import-history.js).
+async function syncSoutez(data, soutez, report, { config = tournamentConfig[soutez], target = data, logos = true } = {}) {
   if (!config) return;
   const r = { soutez, matchCount: 0, applied: { new: 0, changed: 0 }, unchanged: 0, removed: [], skipped: [], newTeams: [], logos: 0, soupisky: 0 };
   report.souteze.push(r);
@@ -79,8 +80,8 @@ async function syncSoutez(data, soutez, report) {
   const result = await syncCompetition(config);
   r.matchCount = result.matchCount;
   r.pendingCount = result.pendingCount || 0;
-  data.zapasy[soutez] = data.zapasy[soutez] || [];
-  data.tymy[soutez] = data.tymy[soutez] || [];
+  target.zapasy[soutez] = target.zapasy[soutez] || [];
+  target.tymy[soutez] = target.tymy[soutez] || [];
 
   const everywhere = knownTeamsEverywhere(data);
   const warningsById = new Map(result.warnings.map((w) => [w.id, [...w.issues]]));
@@ -90,7 +91,7 @@ async function syncSoutez(data, soutez, report) {
     const issues = warningsById.get(c.id) || [];
     const toAdd = [];
     ['tymDomaci', 'tymHoste'].forEach((field) => {
-      const rec = reconcileTeamName(data.tymy[soutez], everywhere, c[field]);
+      const rec = reconcileTeamName(target.tymy[soutez], everywhere, c[field]);
       c[field] = rec.name;
       if (!rec.matched) issues.push(`Neznámý tým: "${rec.name}"`);
       else if (rec.source === 'jinde') toAdd.push(rec.name);
@@ -99,7 +100,7 @@ async function syncSoutez(data, soutez, report) {
     pendingTeams.set(c.id, toAdd);
   });
 
-  const rows = computeDiff(data.zapasy[soutez], result.candidates);
+  const rows = computeDiff(target.zapasy[soutez], result.candidates);
   rows.forEach((row) => {
     if (row.status === 'unchanged') {
       r.unchanged++;
@@ -115,9 +116,9 @@ async function syncSoutez(data, soutez, report) {
       return;
     }
     (pendingTeams.get(row.warningsKey) || []).forEach((t) => {
-      if (addTym(data, soutez, t)) r.newTeams.push(t);
+      if (addTym(target, soutez, t)) r.newTeams.push(t);
     });
-    const list = data.zapasy[soutez];
+    const list = target.zapasy[soutez];
     const idx = list.findIndex((z) => String(z.id) === String(row.candidate.id));
     if (idx === -1) list.push(row.candidate);
     else list[idx] = row.candidate;
@@ -127,13 +128,13 @@ async function syncSoutez(data, soutez, report) {
   // Soupisky ze svazu jsou autoritativni - soupiska tymu se nahradi celá.
   // Ukladaji se jen pro tymy, ktere v soutezi opravdu jsou.
   if (result.soupisky) {
-    data.soupisky = data.soupisky || {};
-    data.soupisky[soutez] = data.soupisky[soutez] || {};
+    target.soupisky = target.soupisky || {};
+    target.soupisky[soutez] = target.soupisky[soutez] || {};
     Object.entries(result.soupisky).forEach(([apiName, hraci]) => {
-      const rec = reconcileTeamName(data.tymy[soutez], everywhere, apiName);
-      if (!rec.matched || !data.tymy[soutez].includes(rec.name)) return;
-      if (JSON.stringify(data.soupisky[soutez][rec.name]) !== JSON.stringify(hraci)) {
-        data.soupisky[soutez][rec.name] = hraci;
+      const rec = reconcileTeamName(target.tymy[soutez], everywhere, apiName);
+      if (!rec.matched || !target.tymy[soutez].includes(rec.name)) return;
+      if (JSON.stringify(target.soupisky[soutez][rec.name]) !== JSON.stringify(hraci)) {
+        target.soupisky[soutez][rec.name] = hraci;
         r.soupisky++;
       }
     });
@@ -141,10 +142,12 @@ async function syncSoutez(data, soutez, report) {
 
   // Loga se ukladaji jen pro tymy, ktere v datech opravdu jsou - jinak by
   // vznikaly polozky pod syrovym API nazvem, ktery na webu nikde neni.
+  // Archivní import loga nebere: starý turnaj by přepsal aktuální logo klubu.
+  if (!logos) return;
   const everywhereNow = knownTeamsEverywhere(data);
   data.tymLoga = data.tymLoga || {};
   Object.entries(result.teamLogos || {}).forEach(([apiName, url]) => {
-    const rec = reconcileTeamName(data.tymy[soutez], everywhereNow, apiName);
+    const rec = reconcileTeamName(target.tymy[soutez], everywhereNow, apiName);
     if (rec.matched && url && data.tymLoga[rec.name] !== url) {
       data.tymLoga[rec.name] = url;
       r.logos++;
@@ -270,7 +273,11 @@ async function main() {
   }
 }
 
-main().catch((err) => {
-  console.error(err);
-  process.exit(1);
-});
+if (require.main === module) {
+  main().catch((err) => {
+    console.error(err);
+    process.exit(1);
+  });
+}
+
+module.exports = { syncSoutez, renderIssue, SOUTEZE };

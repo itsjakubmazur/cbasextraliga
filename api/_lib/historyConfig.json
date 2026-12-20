@@ -1,0 +1,36 @@
+{
+  "_comment": "Archivní ročníky pro scripts/import-history.js: soutěž webu -> turnaj a jeho části v czechbadminton.cz API (stejný tvar jako tournamentConfig.json). Dohledáno přes /api/public-zone/tournaments-dynamic (categoryId LEAGUE) + /competitions/simple. Kvalifikace o 1. ligu web nemá jako soutěž, proto tu chybí.",
+  "2024/25": {
+    "extraliga": {
+      "tournamentId": "3e4f2d19-0672-408a-8959-dcbddc8738fb",
+      "competitions": {
+        "Základní část": "ab98f26d-2479-4244-af18-ea16144d9931",
+        "PLAY OFF": "e17e526a-231f-4c85-90ce-6ed83db0b856"
+      }
+    },
+    "baraze": {
+      "tournamentId": "3e4f2d19-0672-408a-8959-dcbddc8738fb",
+      "competitions": {
+        "BARÁŽ": "a807068c-7792-4dd7-9a89-f1ab26518a72"
+      }
+    },
+    "prvni-liga-zapad": {
+      "tournamentId": "2cf19da9-36c4-4dbd-a680-4d5a60a01f9c",
+      "competitions": {
+        "Základní část": "bbe8f2c3-54fd-48bd-9844-f69745f38897"
+      }
+    },
+    "prvni-liga-vychod": {
+      "tournamentId": "548db09e-927f-49d4-a82e-5a34e7c21887",
+      "competitions": {
+        "Základní část": "459e6703-8f17-4b80-a11c-7333f21609d8"
+      }
+    },
+    "prvni-liga-playoff": {
+      "tournamentId": "27dfc4f5-a94e-4589-aa6a-0ce38a8ef63c",
+      "competitions": {
+        "1.liga PLAY OFF 2025": "64ab5ecc-9f45-40d8-b10e-3fbb8742feaa"
+      }
+    }
+  }
+}
