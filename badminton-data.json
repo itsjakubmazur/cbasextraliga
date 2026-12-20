@@ -684,8 +684,7 @@
         "vysledek": "1:3",
         "sety": "7:11, 8:11, 11:7, 7:11",
         "tymDomaci": "BK Meteor Praha",
-        "tymHoste": "SK Brno Slatina",
-        "neschvaleno": true
+        "tymHoste": "SK Brno Slatina"
       },
       {
         "id": "api:dcc00e36-7369-42f0-9875-00004e87ec26:2",
@@ -697,8 +696,7 @@
         "vysledek": "1:3",
         "sety": "7:11, 11:8, 7:11, 5:11",
         "tymDomaci": "BK Meteor Praha",
-        "tymHoste": "SK Brno Slatina",
-        "neschvaleno": true
+        "tymHoste": "SK Brno Slatina"
       },
       {
         "id": "api:dcc00e36-7369-42f0-9875-00004e87ec26:3",
@@ -710,8 +708,7 @@
         "vysledek": "3:2",
         "sety": "4:11, 9:11, 11:9, 11:9, 11:5",
         "tymDomaci": "BK Meteor Praha",
-        "tymHoste": "SK Brno Slatina",
-        "neschvaleno": true
+        "tymHoste": "SK Brno Slatina"
       },
       {
         "id": "api:dcc00e36-7369-42f0-9875-00004e87ec26:4",
@@ -723,8 +720,7 @@
         "vysledek": "0:3",
         "sety": "12:14, 6:11, 9:11",
         "tymDomaci": "BK Meteor Praha",
-        "tymHoste": "SK Brno Slatina",
-        "neschvaleno": true
+        "tymHoste": "SK Brno Slatina"
       },
       {
         "id": "api:dcc00e36-7369-42f0-9875-00004e87ec26:5",
@@ -736,8 +732,7 @@
         "vysledek": "0:3",
         "sety": "5:11, 5:11, 8:11",
         "tymDomaci": "BK Meteor Praha",
-        "tymHoste": "SK Brno Slatina",
-        "neschvaleno": true
+        "tymHoste": "SK Brno Slatina"
       },
       {
         "id": "api:dcc00e36-7369-42f0-9875-00004e87ec26:6",
@@ -749,8 +744,7 @@
         "vysledek": "3:0",
         "sety": "11:0, 11:0, 11:0",
         "tymDomaci": "BK Meteor Praha",
-        "tymHoste": "SK Brno Slatina",
-        "neschvaleno": true
+        "tymHoste": "SK Brno Slatina"
       },
       {
         "id": "api:dcc00e36-7369-42f0-9875-00004e87ec26:7",
@@ -762,8 +756,7 @@
         "vysledek": "1:3",
         "sety": "10:12, 2:11, 11:9, 6:11",
         "tymDomaci": "BK Meteor Praha",
-        "tymHoste": "SK Brno Slatina",
-        "neschvaleno": true
+        "tymHoste": "SK Brno Slatina"
       },
       {
         "id": "api:403bcd65-b26b-4e5f-9473-1a91ac9fc65d:1",
@@ -775,8 +768,7 @@
         "vysledek": "3:0",
         "sety": "11:5, 11:9, 13:11",
         "tymDomaci": "BA Plzeň",
-        "tymHoste": "Badminton FSpS MU",
-        "neschvaleno": true
+        "tymHoste": "Badminton FSpS MU"
       },
       {
         "id": "api:403bcd65-b26b-4e5f-9473-1a91ac9fc65d:2",
@@ -788,8 +780,7 @@
         "vysledek": "3:0",
         "sety": "11:2, 11:4, 11:8",
         "tymDomaci": "BA Plzeň",
-        "tymHoste": "Badminton FSpS MU",
-        "neschvaleno": true
+        "tymHoste": "Badminton FSpS MU"
       },
       {
         "id": "api:403bcd65-b26b-4e5f-9473-1a91ac9fc65d:3",
@@ -801,8 +792,7 @@
         "vysledek": "3:1",
         "sety": "8:11, 11:8, 11:8, 13:11",
         "tymDomaci": "BA Plzeň",
-        "tymHoste": "Badminton FSpS MU",
-        "neschvaleno": true
+        "tymHoste": "Badminton FSpS MU"
       },
       {
         "id": "api:403bcd65-b26b-4e5f-9473-1a91ac9fc65d:4",
@@ -814,8 +804,7 @@
         "vysledek": "3:0",
         "sety": "11:7, 11:4, 11:3",
         "tymDomaci": "BA Plzeň",
-        "tymHoste": "Badminton FSpS MU",
-        "neschvaleno": true
+        "tymHoste": "Badminton FSpS MU"
       },
       {
         "id": "api:403bcd65-b26b-4e5f-9473-1a91ac9fc65d:5",
@@ -827,8 +816,7 @@
         "vysledek": "3:2",
         "sety": "9:11, 8:11, 11:8, 12:10, 11:4",
         "tymDomaci": "BA Plzeň",
-        "tymHoste": "Badminton FSpS MU",
-        "neschvaleno": true
+        "tymHoste": "Badminton FSpS MU"
       },
       {
         "id": "api:403bcd65-b26b-4e5f-9473-1a91ac9fc65d:6",
@@ -840,8 +828,7 @@
         "vysledek": "3:0",
         "sety": "11:4, 11:3, 11:7",
         "tymDomaci": "BA Plzeň",
-        "tymHoste": "Badminton FSpS MU",
-        "neschvaleno": true
+        "tymHoste": "Badminton FSpS MU"
       },
       {
         "id": "api:403bcd65-b26b-4e5f-9473-1a91ac9fc65d:7",
@@ -853,8 +840,7 @@
         "vysledek": "3:0",
         "sety": "11:9, 11:4, 11:7",
         "tymDomaci": "BA Plzeň",
-        "tymHoste": "Badminton FSpS MU",
-        "neschvaleno": true
+        "tymHoste": "Badminton FSpS MU"
       },
       {
         "id": "api:dd9d7081-69d6-420a-9fc0-217e9a6f5072:1",
@@ -866,8 +852,7 @@
         "vysledek": "3:0",
         "sety": "11:6, 11:4, 11:4",
         "tymDomaci": "BK 1973 Benátky nad Jizerou",
-        "tymHoste": "SK Unity Brno",
-        "neschvaleno": true
+        "tymHoste": "SK Unity Brno"
       },
       {
         "id": "api:dd9d7081-69d6-420a-9fc0-217e9a6f5072:2",
@@ -879,8 +864,7 @@
         "vysledek": "3:1",
         "sety": "11:8, 11:8, 6:11, 11:7",
         "tymDomaci": "BK 1973 Benátky nad Jizerou",
-        "tymHoste": "SK Unity Brno",
-        "neschvaleno": true
+        "tymHoste": "SK Unity Brno"
       },
       {
         "id": "api:dd9d7081-69d6-420a-9fc0-217e9a6f5072:3",
@@ -892,8 +876,7 @@
         "vysledek": "1:3",
         "sety": "4:11, 8:11, 11:9, 7:11",
         "tymDomaci": "BK 1973 Benátky nad Jizerou",
-        "tymHoste": "SK Unity Brno",
-        "neschvaleno": true
+        "tymHoste": "SK Unity Brno"
       },
       {
         "id": "api:dd9d7081-69d6-420a-9fc0-217e9a6f5072:4",
@@ -905,8 +888,7 @@
         "vysledek": "3:0",
         "sety": "11:7, 11:6, 11:9",
         "tymDomaci": "BK 1973 Benátky nad Jizerou",
-        "tymHoste": "SK Unity Brno",
-        "neschvaleno": true
+        "tymHoste": "SK Unity Brno"
       },
       {
         "id": "api:dd9d7081-69d6-420a-9fc0-217e9a6f5072:5",
@@ -918,8 +900,7 @@
         "vysledek": "3:0",
         "sety": "11:5, 11:5, 11:6",
         "tymDomaci": "BK 1973 Benátky nad Jizerou",
-        "tymHoste": "SK Unity Brno",
-        "neschvaleno": true
+        "tymHoste": "SK Unity Brno"
       },
       {
         "id": "api:dd9d7081-69d6-420a-9fc0-217e9a6f5072:6",
@@ -931,8 +912,7 @@
         "vysledek": "3:0",
         "sety": "11:9, 11:7, 11:9",
         "tymDomaci": "BK 1973 Benátky nad Jizerou",
-        "tymHoste": "SK Unity Brno",
-        "neschvaleno": true
+        "tymHoste": "SK Unity Brno"
       },
       {
         "id": "api:dd9d7081-69d6-420a-9fc0-217e9a6f5072:7",
@@ -944,8 +924,7 @@
         "vysledek": "3:0",
         "sety": "12:10, 11:8, 11:5",
         "tymDomaci": "BK 1973 Benátky nad Jizerou",
-        "tymHoste": "SK Unity Brno",
-        "neschvaleno": true
+        "tymHoste": "SK Unity Brno"
       },
       {
         "id": "api:438f23b0-1566-4055-b388-90a83657bd73:1",
@@ -957,8 +936,7 @@
         "vysledek": "3:2",
         "sety": "11:9, 11:13, 11:6, 9:11, 14:12",
         "tymDomaci": "SK Prosek Praha",
-        "tymHoste": "B.O. Chance Ostrava Sportclub",
-        "neschvaleno": true
+        "tymHoste": "B.O. Chance Ostrava Sportclub"
       },
       {
         "id": "api:438f23b0-1566-4055-b388-90a83657bd73:2",
@@ -970,8 +948,7 @@
         "vysledek": "3:2",
         "sety": "11:7, 13:15, 11:8, 7:11, 11:3",
         "tymDomaci": "SK Prosek Praha",
-        "tymHoste": "B.O. Chance Ostrava Sportclub",
-        "neschvaleno": true
+        "tymHoste": "B.O. Chance Ostrava Sportclub"
       },
       {
         "id": "api:438f23b0-1566-4055-b388-90a83657bd73:3",
@@ -983,21 +960,19 @@
         "vysledek": "3:0",
         "sety": "11:8, 14:12, 11:4",
         "tymDomaci": "SK Prosek Praha",
-        "tymHoste": "B.O. Chance Ostrava Sportclub",
-        "neschvaleno": true
+        "tymHoste": "B.O. Chance Ostrava Sportclub"
       },
       {
         "id": "api:438f23b0-1566-4055-b388-90a83657bd73:4",
         "kolo": "3.",
         "datum": "2026-12-19",
         "disciplina": "Čtyřhra mužů",
-        "domaci": "Šulc Adam",
+        "domaci": "Šulc Adam, Podivín Václav",
         "hoste": "Filimon Collins, Smilowski Pawel",
         "vysledek": "0:3",
         "sety": "8:11, 12:14, 9:11",
         "tymDomaci": "SK Prosek Praha",
-        "tymHoste": "B.O. Chance Ostrava Sportclub",
-        "neschvaleno": true
+        "tymHoste": "B.O. Chance Ostrava Sportclub"
       },
       {
         "id": "api:438f23b0-1566-4055-b388-90a83657bd73:5",
@@ -1009,8 +984,7 @@
         "vysledek": "1:3",
         "sety": "11:8, 8:11, 4:11, 4:11",
         "tymDomaci": "SK Prosek Praha",
-        "tymHoste": "B.O. Chance Ostrava Sportclub",
-        "neschvaleno": true
+        "tymHoste": "B.O. Chance Ostrava Sportclub"
       },
       {
         "id": "api:438f23b0-1566-4055-b388-90a83657bd73:6",
@@ -1022,8 +996,7 @@
         "vysledek": "0:3",
         "sety": "7:11, 7:11, 7:11",
         "tymDomaci": "SK Prosek Praha",
-        "tymHoste": "B.O. Chance Ostrava Sportclub",
-        "neschvaleno": true
+        "tymHoste": "B.O. Chance Ostrava Sportclub"
       },
       {
         "id": "api:438f23b0-1566-4055-b388-90a83657bd73:7",
@@ -1035,8 +1008,343 @@
         "vysledek": "0:3",
         "sety": "7:11, 5:11, 1:11",
         "tymDomaci": "SK Prosek Praha",
-        "tymHoste": "B.O. Chance Ostrava Sportclub",
-        "neschvaleno": true
+        "tymHoste": "B.O. Chance Ostrava Sportclub"
+      },
+      {
+        "id": "api:8b51cb09-1632-4e79-81ac-de5315163ac9:1",
+        "kolo": "4.",
+        "datum": "2026-12-20",
+        "disciplina": "Dvouhra mužů",
+        "domaci": "Leveque Sacha",
+        "hoste": "Merkle Arnaud",
+        "vysledek": "1:3",
+        "sety": "7:11, 7:11, 11:8, 6:11",
+        "tymDomaci": "BA Plzeň",
+        "tymHoste": "SK Brno Slatina"
+      },
+      {
+        "id": "api:8b51cb09-1632-4e79-81ac-de5315163ac9:2",
+        "kolo": "4.",
+        "datum": "2026-12-20",
+        "disciplina": "Dvouhra mužů",
+        "domaci": "Louda Jan",
+        "hoste": "Svendsen Victor",
+        "vysledek": "3:2",
+        "sety": "9:11, 11:9, 8:11, 11:9, 12:10",
+        "tymDomaci": "BA Plzeň",
+        "tymHoste": "SK Brno Slatina"
+      },
+      {
+        "id": "api:8b51cb09-1632-4e79-81ac-de5315163ac9:3",
+        "kolo": "4.",
+        "datum": "2026-12-20",
+        "disciplina": "Dvouhra žen",
+        "domaci": "Van Coppenolle Sharleen Tallulah",
+        "hoste": "Thomsen Laura Fløj",
+        "vysledek": "3:2",
+        "sety": "11:8, 7:11, 8:11, 13:11, 11:8",
+        "tymDomaci": "BA Plzeň",
+        "tymHoste": "SK Brno Slatina"
+      },
+      {
+        "id": "api:8b51cb09-1632-4e79-81ac-de5315163ac9:4",
+        "kolo": "4.",
+        "datum": "2026-12-20",
+        "disciplina": "Čtyřhra mužů",
+        "domaci": "Král Jiří, Leveque Sacha",
+        "hoste": "Grimley Christopher, Merkle Arnaud",
+        "vysledek": "0:3",
+        "sety": "7:11, 7:11, 4:11",
+        "tymDomaci": "BA Plzeň",
+        "tymHoste": "SK Brno Slatina"
+      },
+      {
+        "id": "api:8b51cb09-1632-4e79-81ac-de5315163ac9:5",
+        "kolo": "4.",
+        "datum": "2026-12-20",
+        "disciplina": "Čtyřhra mužů",
+        "domaci": "Král Ondřej, Švejda Tomáš",
+        "hoste": "Mendrek Adam, Grimley Matthew",
+        "vysledek": "3:1",
+        "sety": "11:4, 12:10, 6:11, 11:6",
+        "tymDomaci": "BA Plzeň",
+        "tymHoste": "SK Brno Slatina"
+      },
+      {
+        "id": "api:8b51cb09-1632-4e79-81ac-de5315163ac9:6",
+        "kolo": "4.",
+        "datum": "2026-12-20",
+        "disciplina": "Čtyřhra žen",
+        "domaci": "Harris Abbygael, Šilhavá Klára",
+        "hoste": "SKREČ",
+        "vysledek": "3:0",
+        "sety": "11:0, 11:0, 11:0",
+        "tymDomaci": "BA Plzeň",
+        "tymHoste": "SK Brno Slatina"
+      },
+      {
+        "id": "api:8b51cb09-1632-4e79-81ac-de5315163ac9:7",
+        "kolo": "4.",
+        "datum": "2026-12-20",
+        "disciplina": "Smíšená čtyřhra",
+        "domaci": "Král Ondřej, Harris Abbygael",
+        "hoste": "Grimley Matthew, Thomsen Laura Fløj",
+        "vysledek": "3:0",
+        "sety": "11:3, 11:9, 11:8",
+        "tymDomaci": "BA Plzeň",
+        "tymHoste": "SK Brno Slatina"
+      },
+      {
+        "id": "api:6e71e994-f34d-47a7-8768-3e9ddb962a13:1",
+        "kolo": "4.",
+        "datum": "2026-12-20",
+        "disciplina": "Dvouhra mužů",
+        "domaci": "Kwinta Dominik",
+        "hoste": "Burget Adam",
+        "vysledek": "3:0",
+        "sety": "11:4, 11:1, 11:6",
+        "tymDomaci": "BK Meteor Praha",
+        "tymHoste": "SK Unity Brno"
+      },
+      {
+        "id": "api:6e71e994-f34d-47a7-8768-3e9ddb962a13:2",
+        "kolo": "4.",
+        "datum": "2026-12-20",
+        "disciplina": "Dvouhra mužů",
+        "domaci": "Kopřiva Dominik",
+        "hoste": "Soogard Rasmussen Nikolaj",
+        "vysledek": "1:3",
+        "sety": "8:11, 11:5, 8:11, 8:11",
+        "tymDomaci": "BK Meteor Praha",
+        "tymHoste": "SK Unity Brno"
+      },
+      {
+        "id": "api:6e71e994-f34d-47a7-8768-3e9ddb962a13:3",
+        "kolo": "4.",
+        "datum": "2026-12-20",
+        "disciplina": "Dvouhra žen",
+        "domaci": "Krulová Lucie",
+        "hoste": "Fuglsang Anne",
+        "vysledek": "2:3",
+        "sety": "9:11, 6:11, 11:8, 12:10, 6:11",
+        "tymDomaci": "BK Meteor Praha",
+        "tymHoste": "SK Unity Brno"
+      },
+      {
+        "id": "api:6e71e994-f34d-47a7-8768-3e9ddb962a13:4",
+        "kolo": "4.",
+        "datum": "2026-12-20",
+        "disciplina": "Čtyřhra mužů",
+        "domaci": "Eckerlin David, Cybulski Robert",
+        "hoste": "Soogard Rasmussen Nikolaj, Burget Adam",
+        "vysledek": "3:1",
+        "sety": "11:9, 11:9, 9:11, 11:8",
+        "tymDomaci": "BK Meteor Praha",
+        "tymHoste": "SK Unity Brno"
+      },
+      {
+        "id": "api:6e71e994-f34d-47a7-8768-3e9ddb962a13:5",
+        "kolo": "4.",
+        "datum": "2026-12-20",
+        "disciplina": "Čtyřhra mužů",
+        "domaci": "Golas Mateusz, Brázda Tadeáš",
+        "hoste": "Benírške Štěpán, Cirók Josef",
+        "vysledek": "3:0",
+        "sety": "11:4, 11:3, 12:10",
+        "tymDomaci": "BK Meteor Praha",
+        "tymHoste": "SK Unity Brno"
+      },
+      {
+        "id": "api:6e71e994-f34d-47a7-8768-3e9ddb962a13:6",
+        "kolo": "4.",
+        "datum": "2026-12-20",
+        "disciplina": "Čtyřhra žen",
+        "domaci": "Krulová Lucie, Stoliarenko Mariia",
+        "hoste": "Fuglsang Anne, Fliglová Nela",
+        "vysledek": "3:2",
+        "sety": "6:11, 11:8, 11:7, 8:11, 11:6",
+        "tymDomaci": "BK Meteor Praha",
+        "tymHoste": "SK Unity Brno"
+      },
+      {
+        "id": "api:6e71e994-f34d-47a7-8768-3e9ddb962a13:7",
+        "kolo": "4.",
+        "datum": "2026-12-20",
+        "disciplina": "Smíšená čtyřhra",
+        "domaci": "Stoliarenko Mariia, Eckerlin David",
+        "hoste": "Benírške Štěpán, Fliglová Nela",
+        "vysledek": "3:0",
+        "sety": "11:7, 11:5, 11:7",
+        "tymDomaci": "BK Meteor Praha",
+        "tymHoste": "SK Unity Brno"
+      },
+      {
+        "id": "api:785d77d1-6eaa-46a2-9ab3-e13818b0a806:1",
+        "kolo": "4.",
+        "datum": "2026-12-20",
+        "disciplina": "Smíšená čtyřhra",
+        "domaci": "Lundsgaard Calvin, Bergstein Iben",
+        "hoste": "Wang Cecilia, Smilowski Pawel",
+        "vysledek": "3:0",
+        "sety": "11:9, 11:7, 12:10",
+        "tymDomaci": "BK 1973 Benátky nad Jizerou",
+        "tymHoste": "B.O. Chance Ostrava Sportclub"
+      },
+      {
+        "id": "api:785d77d1-6eaa-46a2-9ab3-e13818b0a806:2",
+        "kolo": "4.",
+        "datum": "2026-12-20",
+        "disciplina": "Čtyřhra mužů",
+        "domaci": "Havlíček Vojtěch, Nebel Robert",
+        "hoste": "Štefek Jakub, Lassen Nielsen Sebastian",
+        "vysledek": "3:0",
+        "sety": "11:6, 11:8, 11:6",
+        "tymDomaci": "BK 1973 Benátky nad Jizerou",
+        "tymHoste": "B.O. Chance Ostrava Sportclub"
+      },
+      {
+        "id": "api:785d77d1-6eaa-46a2-9ab3-e13818b0a806:3",
+        "kolo": "4.",
+        "datum": "2026-12-20",
+        "disciplina": "Dvouhra žen",
+        "domaci": "Sillassen Benedicte",
+        "hoste": "Popovska Hristomira",
+        "vysledek": "3:1",
+        "sety": "12:14, 11:8, 11:8, 11:6",
+        "tymDomaci": "BK 1973 Benátky nad Jizerou",
+        "tymHoste": "B.O. Chance Ostrava Sportclub"
+      },
+      {
+        "id": "api:785d77d1-6eaa-46a2-9ab3-e13818b0a806:4",
+        "kolo": "4.",
+        "datum": "2026-12-20",
+        "disciplina": "Dvouhra mužů",
+        "domaci": "Bruun Jepe",
+        "hoste": "Filimon Collins",
+        "vysledek": "3:2",
+        "sety": "11:8, 7:11, 11:5, 6:11, 11:9",
+        "tymDomaci": "BK 1973 Benátky nad Jizerou",
+        "tymHoste": "B.O. Chance Ostrava Sportclub"
+      },
+      {
+        "id": "api:785d77d1-6eaa-46a2-9ab3-e13818b0a806:5",
+        "kolo": "4.",
+        "datum": "2026-12-20",
+        "disciplina": "Čtyřhra žen",
+        "domaci": "Bergstein Iben, Hvid Laerke Tolstrup",
+        "hoste": "Popovska Hristomira, Wang Cecilia",
+        "vysledek": "3:0",
+        "sety": "12:10, 11:8, 11:7",
+        "tymDomaci": "BK 1973 Benátky nad Jizerou",
+        "tymHoste": "B.O. Chance Ostrava Sportclub"
+      },
+      {
+        "id": "api:785d77d1-6eaa-46a2-9ab3-e13818b0a806:6",
+        "kolo": "4.",
+        "datum": "2026-12-20",
+        "disciplina": "Dvouhra mužů",
+        "domaci": "Rajarajan Karan Rajan",
+        "hoste": "Lassen Nielsen Sebastian",
+        "vysledek": "3:0",
+        "sety": "12:10, 11:3, 11:6",
+        "tymDomaci": "BK 1973 Benátky nad Jizerou",
+        "tymHoste": "B.O. Chance Ostrava Sportclub"
+      },
+      {
+        "id": "api:785d77d1-6eaa-46a2-9ab3-e13818b0a806:7",
+        "kolo": "4.",
+        "datum": "2026-12-20",
+        "disciplina": "Čtyřhra mužů",
+        "domaci": "Soby Hansen Jeppe, Lundsgaard Calvin",
+        "hoste": "Smilowski Pawel, Filimon Collins",
+        "vysledek": "3:1",
+        "sety": "9:11, 11:9, 11:6, 11:8",
+        "tymDomaci": "BK 1973 Benátky nad Jizerou",
+        "tymHoste": "B.O. Chance Ostrava Sportclub"
+      },
+      {
+        "id": "api:4f264ea5-0b2f-4709-880b-bfcd1a344837:1",
+        "kolo": "4.",
+        "datum": "2026-12-20",
+        "disciplina": "Smíšená čtyřhra",
+        "domaci": "Treperová Ivana, Šulc Adam",
+        "hoste": "Shahbazi Mehran, Slosiariková Sofia",
+        "vysledek": "3:0",
+        "sety": "11:3, 14:12, 11:8",
+        "tymDomaci": "SK Prosek Praha",
+        "tymHoste": "Badminton FSpS MU"
+      },
+      {
+        "id": "api:4f264ea5-0b2f-4709-880b-bfcd1a344837:2",
+        "kolo": "4.",
+        "datum": "2026-12-20",
+        "disciplina": "Čtyřhra mužů",
+        "domaci": "Palán Václav, Bříza Petr",
+        "hoste": "Beržanskis Danielius, Massetti  Matteo",
+        "vysledek": "1:3",
+        "sety": "6:11, 5:11, 11:9, 10:12",
+        "tymDomaci": "SK Prosek Praha",
+        "tymHoste": "Badminton FSpS MU"
+      },
+      {
+        "id": "api:4f264ea5-0b2f-4709-880b-bfcd1a344837:3",
+        "kolo": "4.",
+        "datum": "2026-12-20",
+        "disciplina": "Dvouhra žen",
+        "domaci": "Maixnerová Amélie",
+        "hoste": "Dobiášová Veronika",
+        "vysledek": "3:1",
+        "sety": "12:10, 9:11, 11:2, 11:5",
+        "tymDomaci": "SK Prosek Praha",
+        "tymHoste": "Badminton FSpS MU"
+      },
+      {
+        "id": "api:4f264ea5-0b2f-4709-880b-bfcd1a344837:4",
+        "kolo": "4.",
+        "datum": "2026-12-20",
+        "disciplina": "Dvouhra mužů",
+        "domaci": "Thor Lukáš",
+        "hoste": "Shahbazi Mehran",
+        "vysledek": "1:3",
+        "sety": "11:7, 8:11, 4:11, 8:11",
+        "tymDomaci": "SK Prosek Praha",
+        "tymHoste": "Badminton FSpS MU"
+      },
+      {
+        "id": "api:4f264ea5-0b2f-4709-880b-bfcd1a344837:5",
+        "kolo": "4.",
+        "datum": "2026-12-20",
+        "disciplina": "Dvouhra mužů",
+        "domaci": "Bříza Petr",
+        "hoste": "Beržanskis Danielius",
+        "vysledek": "0:3",
+        "sety": "8:11, 4:11, 9:11",
+        "tymDomaci": "SK Prosek Praha",
+        "tymHoste": "Badminton FSpS MU"
+      },
+      {
+        "id": "api:4f264ea5-0b2f-4709-880b-bfcd1a344837:6",
+        "kolo": "4.",
+        "datum": "2026-12-20",
+        "disciplina": "Čtyřhra mužů",
+        "domaci": "Thor Lukáš, Šulc Adam",
+        "hoste": "Horváth Csanad, Kis-Kasza Miklós",
+        "vysledek": "3:0",
+        "sety": "11:8, 11:6, 11:5",
+        "tymDomaci": "SK Prosek Praha",
+        "tymHoste": "Badminton FSpS MU"
+      },
+      {
+        "id": "api:4f264ea5-0b2f-4709-880b-bfcd1a344837:7",
+        "kolo": "4.",
+        "datum": "2026-12-20",
+        "disciplina": "Čtyřhra žen",
+        "domaci": "Treperová Ivana, Kalkušová Karolína",
+        "hoste": "Dobiášová Veronika, Slosiariková Sofia",
+        "vysledek": "3:1",
+        "sety": "9:11, 11:7, 11:7, 11:8",
+        "tymDomaci": "SK Prosek Praha",
+        "tymHoste": "Badminton FSpS MU"
       }
     ],
     "prvni-liga-vychod": [
@@ -4000,7 +4308,7 @@
       "tym": "SK Brno Slatina"
     }
   ],
-  "datum": "2026-12-19T22:40:19.032Z",
+  "datum": "2026-12-20T17:21:46.298Z",
   "historicke_rocniky": {
     "2024/25": {
       "konfigurace": {
