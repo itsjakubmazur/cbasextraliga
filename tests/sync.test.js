@@ -108,3 +108,17 @@ test('normalizeRosters: poradi, nahradnici, duplicity z vice casti souteze', () 
     { jmeno: 'Novák Jan', pohlavi: 'M', nahradnik: true },
   ]);
 });
+
+test('reconcileTeamName: prvni tym s priponou " A" ze starsich rocniku', () => {
+  assert.deepEqual(reconcileTeamName(['BA Plzeň'], [], 'BA Plzeň A'), { name: 'BA Plzeň', matched: true, source: 'soutez' });
+  assert.equal(reconcileTeamName([], ['TJ Orlová-Lutyně'], 'TJ Orlová Lutyně A').name, 'TJ Orlová-Lutyně');
+  assert.equal(reconcileTeamName([], [], 'Neznamy A').matched, false);
+});
+
+test('mapRound: starsi zapisy kol', () => {
+  assert.equal(mapRound('1. kolo'), '1.');
+  assert.equal(mapRound('2.kolo'), '2.');
+  assert.equal(mapRound('0 3. místo'), '3M');
+  assert.equal(mapRound('FInále'), 'F');
+  assert.equal(mapRound('Baráž o Extraligu 2024/2025'), 'RR');
+});

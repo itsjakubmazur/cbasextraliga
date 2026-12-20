@@ -1,5 +1,5 @@
 {
-  "_comment": "Archivní ročníky pro scripts/import-history.js: soutěž webu -> turnaj a jeho části v czechbadminton.cz API (stejný tvar jako tournamentConfig.json). Dohledáno přes /api/public-zone/tournaments-dynamic (categoryId LEAGUE) + /competitions/simple. Kvalifikace o 1. ligu web nemá jako soutěž, proto tu chybí.",
+  "_comment": "Archivní ročníky pro scripts/import-history.js: soutěž webu -> turnaj a jeho části v czechbadminton.cz API (stejný tvar jako tournamentConfig.json). Dohledáno přes /api/public-zone/tournaments-dynamic (categoryId LEAGUE) + /competitions/simple. Kvalifikace o 1. ligu web nemá jako soutěž, proto tu chybí. Do 2023/24 měla každá skupina 1. ligy vlastní play-off - patří do prvni-liga-zapad/vychod.",
   "2024/25": {
     "extraliga": {
       "tournamentId": "3e4f2d19-0672-408a-8959-dcbddc8738fb",
@@ -30,6 +30,93 @@
       "tournamentId": "27dfc4f5-a94e-4589-aa6a-0ce38a8ef63c",
       "competitions": {
         "1.liga PLAY OFF 2025": "64ab5ecc-9f45-40d8-b10e-3fbb8742feaa"
+      }
+    }
+  },
+  "2023/24": {
+    "extraliga": {
+      "tournamentId": "a3171e77-00d1-44e7-b233-6a7be8b5cb96",
+      "competitions": {
+        "Základní část": "46e1bd43-007e-488c-b483-05da60096245",
+        "Play-off": "130d608f-c744-48db-a1c7-329d8077899a"
+      }
+    },
+    "baraze": {
+      "tournamentId": "a3171e77-00d1-44e7-b233-6a7be8b5cb96",
+      "competitions": {
+        "Baráž": "dfb17382-b690-4f04-a682-5ec2bdabb95c"
+      }
+    },
+    "prvni-liga-zapad": {
+      "tournamentId": "8e73c730-19c6-41cd-9ab3-90dfa9dff06f",
+      "competitions": {
+        "Základní část": "62854ba1-7a07-4f81-b828-e489543b76f4",
+        "Play-off": "d8331f77-09f5-45a0-8a39-f2a9e8a25bea"
+      }
+    },
+    "prvni-liga-vychod": {
+      "tournamentId": "2fad6a52-9129-4008-aa5d-ad43e8766d28",
+      "competitions": {
+        "Základní část": "a6fbf9c0-5a0b-45a9-9a54-af6772b60010",
+        "Play-off": "322aaaa6-9ac2-4063-9d18-865e0a6b62a8"
+      }
+    }
+  },
+  "2022/23": {
+    "extraliga": {
+      "tournamentId": "e32d58c7-82dc-47c7-9e9d-09cca0e3d357",
+      "competitions": {
+        "Základní část": "e0105b2f-13f5-4fa5-846e-5a3b84ae766e",
+        "Play-off": "15edbfa8-cee6-49f1-8f0e-e4f1ae00c2f6"
+      }
+    },
+    "baraze": {
+      "tournamentId": "e32d58c7-82dc-47c7-9e9d-09cca0e3d357",
+      "competitions": {
+        "Baráž": "0d939c66-a8a0-4fa0-9ff8-1621683c986d"
+      }
+    },
+    "prvni-liga-zapad": {
+      "tournamentId": "8edc1fec-d6d9-4a26-912c-e49875c7b111",
+      "competitions": {
+        "Základní část": "f601e1b2-fd97-495e-a159-7b26e5861ede",
+        "Play-off": "24b1e571-2dd7-45f5-81a6-b6a034c4b516"
+      }
+    },
+    "prvni-liga-vychod": {
+      "tournamentId": "78a8b995-ae5d-4648-94ac-e591dd49a177",
+      "competitions": {
+        "Základní část": "eb87c51a-8f88-4232-bc92-0c0c93b5039f",
+        "Play-off": "a3fe0283-0627-4b50-82e3-f7d3b1f95994"
+      }
+    }
+  },
+  "2021/22": {
+    "extraliga": {
+      "tournamentId": "9a6f76ec-8ffd-4c08-a01b-90244b71ae2a",
+      "competitions": {
+        "Základní část": "f1030c99-026f-4990-a8c8-7847e3ee00a6",
+        "Play-off": "41213c33-def1-4880-8182-349fb684a1a2"
+      }
+    },
+    "baraze": {
+      "tournamentId": "9a6f76ec-8ffd-4c08-a01b-90244b71ae2a",
+      "competitions": {
+        "Baráž": "1f339b8d-7f51-4233-8269-4899b5e62fd0"
+      }
+    },
+    "prvni-liga-zapad": {
+      "tournamentId": "cfa4156f-59f3-46d4-9a61-b36130a8430f",
+      "competitions": {
+        "Základní část": "e0e54621-1aab-4736-9392-b80160e0ef72",
+        "Play-off": "290a36ff-b624-4cbb-9506-3cde9eb171f0"
+      }
+    },
+    "prvni-liga-vychod": {
+      "tournamentId": "8e1d1581-4453-4b60-a9a9-b5c55762ac9d",
+      "competitions": {
+        "Základní část": "b6cc1e06-d059-45d6-bf75-c0b3c3e8ef2d",
+        "Play-off": "45d6e47b-0255-47db-aaa3-90ba96ecc4c3"
       }
     }
   }

@@ -28,7 +28,7 @@ async function mapWithConcurrency(items, limit, fn) {
  * Vrací { matchCount, pendingCount, candidates, warnings, teamLogos, soupisky } - stejný tvar, jaký
  * admin UI dostává z /api/sync/fetch.
  */
-async function syncCompetition(config) {
+async function syncCompetition(config, { includePlayed = false } = {}) {
   const competitionEntries = Object.entries(config.competitions);
 
   // 1) seznam schvalenych a na schvaleni cekajicich zapasu napric vsemi castmi
@@ -39,7 +39,9 @@ async function syncCompetition(config) {
   for (const [competitionName, competitionId] of competitionEntries) {
     const matches = await fetchMatches(config.tournamentId, competitionId);
     matches
-      .filter((m) => isApproved(m) || isWaitingForApproval(m))
+      // includePlayed: archivní ročníky (scripts/import-history.js) - utkání, která svaz
+      // nikdy neuzavřel, mají kompletní zápasy a nic dalšího už do nich nepřibude.
+      .filter((m) => isApproved(m) || isWaitingForApproval(m) || (includePlayed && m.stateId === 'Played'))
       .forEach((m) => allMatches.push({ ...m, _competitionName: competitionName }));
   }
 

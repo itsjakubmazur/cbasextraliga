@@ -7,7 +7,8 @@
 // aliasy týmů, přeskočení zápasů s varováním, nic se nemaže), jen zapisuje do
 // data.historicke_rocniky[<ročník>] a podle api/_lib/historyConfig.json.
 // Loga klubů nemění. Zápasy, které svaz nikdy neschválil ("Čeká na schválení"),
-// se u archivu berou jako konečné - příznak neschvaleno se nezapisuje.
+// se u archivu berou jako konečné - příznak neschvaleno se nezapisuje. Bere i utkání,
+// která svaz nechal ve stavu "Odehráno" (nikdy neuzavřená, ale s kompletními zápasy).
 const fs = require('fs');
 const path = require('path');
 const { syncSoutez, renderIssue, SOUTEZE } = require('./auto-sync');
@@ -35,7 +36,7 @@ async function main() {
   for (const soutez of SOUTEZE) {
     if (!configs[soutez]) continue;
     try {
-      await syncSoutez(data, soutez, report, { config: configs[soutez], target, logos: false });
+      await syncSoutez(data, soutez, report, { config: configs[soutez], target, logos: false, includePlayed: true });
     } catch (err) {
       report.errors.push(`${soutez}: ${err.message || err}`);
     }

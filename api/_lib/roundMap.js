@@ -13,6 +13,7 @@ const PLAYOFF_ROUND_MAP = {
   'o 5. místo': 'P5',
   'o pořadí': 'P5', // 1. liga play-off: porazeni ze ctvrtfinale (rucne se zapisovalo jako P5)
   'o 3. místo': '3M',
+  '0 3. místo': '3M', // preklep primo v API (2021/22)
   'baráž': 'RR',
 };
 
@@ -31,7 +32,10 @@ function mapRound(roundName) {
   // "1", ale i "1.kolo" / "1. kolo" (starší ročníky, např. 2024/25)
   const cislo = normalized.match(/^(\d+)(?:\.?\s*kolo)?$/);
   if (cislo) return `${cislo[1]}.`;
-  return PLAYOFF_ROUND_MAP[normalized] || null;
+  if (PLAYOFF_ROUND_MAP[normalized]) return PLAYOFF_ROUND_MAP[normalized];
+  // "Baráž o Extraligu 2024/2025" apod. (starší ročníky)
+  if (normalized.startsWith('baráž')) return 'RR';
+  return null;
 }
 
 module.exports = { PLAYOFF_ROUND_MAP, mapRound };

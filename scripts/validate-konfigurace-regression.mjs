@@ -22,7 +22,7 @@ const SOUTEZE = ['extraliga', 'prvni-liga-vychod', 'prvni-liga-zapad', 'prvni-li
 const FILES = ['js/data.js', 'js/statistics.js', 'js/table.js', 'js/playoff.js'];
 
 function gitShow(ref, relPath) {
-  return execFileSync('git', ['show', `${ref}:${relPath}`], { cwd: REPO, encoding: 'utf8' });
+  return execFileSync('git', ['show', `${ref}:${relPath}`], { cwd: REPO, encoding: 'utf8', maxBuffer: 256 * 1024 * 1024 });
 }
 
 function readWorkingTree(relPath) {

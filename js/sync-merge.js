@@ -56,6 +56,12 @@
     }
     const elsewhere = everywhere.find((t) => normTeam(t) === n);
     if (elsewhere) return { name: elsewhere, matched: true, source: 'jinde' };
+    // Starší ročníky v API označují první tým klubu "A" ("BA Plzeň A") - web ho vede bez písmene.
+    const bezA = raw.replace(/\s+A$/, '');
+    if (bezA !== raw) {
+      const rec = reconcileTeamName(known, everywhere, bezA, aliases);
+      if (rec.matched) return rec;
+    }
     return { name: raw, matched: false, source: null };
   }
 

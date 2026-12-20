@@ -72,12 +72,12 @@ function matchIdOf(zapas) {
 
 // target = objekt se zapasy/tymy/soupisky, do kterého se zapisuje: aktuální
 // ročník (data) nebo archivní (data.historicke_rocniky[x], scripts/import-history.js).
-async function syncSoutez(data, soutez, report, { config = tournamentConfig[soutez], target = data, logos = true } = {}) {
+async function syncSoutez(data, soutez, report, { config = tournamentConfig[soutez], target = data, logos = true, includePlayed = false } = {}) {
   if (!config) return;
   const r = { soutez, matchCount: 0, applied: { new: 0, changed: 0 }, unchanged: 0, removed: [], skipped: [], newTeams: [], logos: 0, soupisky: 0 };
   report.souteze.push(r);
 
-  const result = await syncCompetition(config);
+  const result = await syncCompetition(config, { includePlayed });
   r.matchCount = result.matchCount;
   r.pendingCount = result.pendingCount || 0;
   target.zapasy[soutez] = target.zapasy[soutez] || [];
