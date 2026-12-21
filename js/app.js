@@ -121,14 +121,49 @@ const App = {
             return btn;
         };
 
+        // Format "2024-25" → "2024/25"
+        const label = r => r.replace('-', '/');
+
         buttons.appendChild(makeBtn('Aktuální', null));
-        historicke.forEach(r => {
-            // Format "2024-25" → "2024/25"
-            const label = r.replace('-', '/');
-            buttons.appendChild(makeBtn(label, r));
-        });
+        const nejnovejsi = historicke.slice(0, this.ROCNIKY_VIDITELNE);
+        const starsi = historicke.slice(this.ROCNIKY_VIDITELNE);
+        nejnovejsi.forEach(r => buttons.appendChild(makeBtn(label(r), r)));
+
+        // Starší ročníky schované pod rozbalovacím řádkem, po rozbalení
+        // v kompaktní mřížce, aby seznam od roku 2001 nezabral celý sidebar.
+        if (starsi.length) {
+            const toggle = document.createElement('button');
+            toggle.type = 'button';
+            toggle.className = 'rocnik-toggle';
+            toggle.id = 'rocnikToggle';
+            toggle.setAttribute('aria-expanded', 'false');
+            toggle.setAttribute('aria-controls', 'rocnikStarsi');
+            toggle.innerHTML =
+                '<span class="rocnik-toggle-label">Starší ročníky</span>' +
+                '<span class="rocnik-toggle-count">' + starsi.length + '</span>' +
+                '<svg class="rocnik-toggle-chevron" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
+            toggle.onclick = () => this._rozbalitStarsiRocniky(toggle.getAttribute('aria-expanded') !== 'true');
+            buttons.appendChild(toggle);
+
+            const grid = document.createElement('div');
+            grid.className = 'rocnik-starsi';
+            grid.id = 'rocnikStarsi';
+            grid.hidden = true;
+            starsi.forEach(r => grid.appendChild(makeBtn(label(r), r)));
+            buttons.appendChild(grid);
+        }
 
         this._updateRocnikButtons();
+    },
+
+    ROCNIKY_VIDITELNE: 5,
+
+    _rozbalitStarsiRocniky(rozbalit) {
+        const toggle = document.getElementById('rocnikToggle');
+        const grid = document.getElementById('rocnikStarsi');
+        if (!toggle || !grid) return;
+        toggle.setAttribute('aria-expanded', rozbalit ? 'true' : 'false');
+        grid.hidden = !rozbalit;
     },
 
     _updateRocnikButtons() {
@@ -140,6 +175,10 @@ const App = {
             btn.onmouseover = null;
             btn.onmouseout = null;
         });
+        // Vybraný starší ročník (třeba z odkazu na stránce Vítězové) nesmí
+        // zůstat schovaný ve sbalené části.
+        const grid = document.getElementById('rocnikStarsi');
+        if (grid && grid.querySelector('.rocnik-btn-active')) this._rozbalitStarsiRocniky(true);
     },
 
     jeHistoricky() {
