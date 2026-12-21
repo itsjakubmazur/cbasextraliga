@@ -115,10 +115,15 @@ const Statistics = {
     // z jejich vzájemných utkání (body, pak rozdíl zápasů).
     seraditTymyPodleTabulky(tabulkaData) {
         const tymy = Object.keys(tabulkaData);
+        // Starší rozpisy (do 2019/20): body, poměr zápasů, setů, míčů - bez výher
+        // a vzájemných utkání (konfigurace.razeni = 'zapasy-sety-mice').
+        const konfig = (typeof Data !== 'undefined' && typeof App !== 'undefined' && Data.getKonfigurace)
+            ? (Data.getKonfigurace(App.aktualni_rocnik) || {}) : {};
+        const stareRazeni = konfig.razeni === 'zapasy-sety-mice';
         const zakladni = (a, b) => {
             const tA = tabulkaData[a], tB = tabulkaData[b];
             if (tB.body !== tA.body) return tB.body - tA.body;
-            if (tB.vyhry !== tA.vyhry) return tB.vyhry - tA.vyhry;
+            if (!stareRazeni && tB.vyhry !== tA.vyhry) return tB.vyhry - tA.vyhry;
             return (tB.zapasyV - tB.zapasyP) - (tA.zapasyV - tA.zapasyP);
         };
         const zbytek = (a, b) => {
@@ -132,7 +137,7 @@ const Statistics = {
         tymy.sort((a, b) => zakladni(a, b) || zbytek(a, b));
 
         const utkani = tabulkaData._utkani || [];
-        if (!utkani.length) return tymy;
+        if (!utkani.length || stareRazeni) return tymy;
         // skupiny shodné v kritériích 1.-3. přeřadit podle vzájemných utkání
         const vysledek = [];
         for (let i = 0; i < tymy.length;) {
