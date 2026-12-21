@@ -120,6 +120,8 @@ const Statistics = {
         const konfig = (typeof Data !== 'undefined' && typeof App !== 'undefined' && Data.getKonfigurace)
             ? (Data.getKonfigurace(App.aktualni_rocnik) || {}) : {};
         const stareRazeni = konfig.razeni === 'zapasy-sety-mice';
+        // Rozpisy 2023/24–2024/25: body, výhry, zápasy, sety, míče - bez vzájemných utkání.
+        const bezVzajemnych = stareRazeni || konfig.razeni === 'vyhry-zapasy-sety-mice';
         const zakladni = (a, b) => {
             const tA = tabulkaData[a], tB = tabulkaData[b];
             if (tB.body !== tA.body) return tB.body - tA.body;
@@ -137,7 +139,7 @@ const Statistics = {
         tymy.sort((a, b) => zakladni(a, b) || zbytek(a, b));
 
         const utkani = tabulkaData._utkani || [];
-        if (!utkani.length || stareRazeni) return tymy;
+        if (!utkani.length || bezVzajemnych) return tymy;
         // skupiny shodné v kritériích 1.-3. přeřadit podle vzájemných utkání
         const vysledek = [];
         for (let i = 0; i < tymy.length;) {
@@ -411,6 +413,12 @@ const Statistics = {
         // míčů" 2 body, "poražený" 1 bod (rozpis III.3); úplná shoda 1:1.
         if (domaciZapasy === hosteZapasy) {
             out.domaciVysledek = 'R'; out.hosteVysledek = 'R';
+            // Rozpisy 2023/24–2024/25: remíza má pevný počet bodů pro oba
+            // (extraliga 1, 1. liga na 8 zápasů 2).
+            if (typeof bodovani.remizaBody === 'number') {
+                out.domaciBody = bodovani.remizaBody; out.hosteBody = bodovani.remizaBody;
+                return out;
+            }
             const s = sety || {};
             const rozdil = ((s.domaciSety || 0) - (s.hosteSety || 0)) || ((s.domaciMice || 0) - (s.hosteMice || 0));
             if (rozdil > 0) { out.domaciBody = 2; out.hosteBody = 1; }

@@ -27,7 +27,8 @@ function describeBodovani(b) {
     return `výhra ${b.body.vyhra}b · remíza ${b.body.remiza}b · prohra ${b.body.prohra}b${nast}`;
   }
   if (b.typ === 'margin-tiered' && b.tiers) {
-    return b.tiers.map((t) => `${t.minZapasyVitez}+ výher → ${t.body[0]}:${t.body[1]}b`).join(' · ');
+    const remiza = typeof b.remizaBody === 'number' ? ` · remíza ${b.remizaBody}:${b.remizaBody}b` : '';
+    return b.tiers.map((t) => `${t.minZapasyVitez}+ výher → ${t.body[0]}:${t.body[1]}b`).join(' · ') + remiza;
   }
   return '—';
 }

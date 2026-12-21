@@ -5264,13 +5264,21 @@
                 ]
               },
               {
+                "minZapasyVitez": 5,
+                "body": [
+                  2,
+                  0
+                ]
+              },
+              {
                 "minZapasyVitez": 4,
                 "body": [
                   2,
                   1
                 ]
               }
-            ]
+            ],
+            "remizaBody": 1
           },
           "baraze": {
             "typ": "margin-tiered",
@@ -5284,40 +5292,84 @@
                 ]
               },
               {
+                "minZapasyVitez": 5,
+                "body": [
+                  2,
+                  0
+                ]
+              },
+              {
                 "minZapasyVitez": 4,
                 "body": [
                   2,
                   1
                 ]
               }
-            ]
+            ],
+            "remizaBody": 1
           },
           "prvni-liga-vychod": {
-            "typ": "win-draw-loss",
+            "typ": "margin-tiered",
             "remizaMozna": true,
-            "body": {
-              "vyhra": 3,
-              "remiza": 2,
-              "prohra": 1
-            }
+            "tiers": [
+              {
+                "minZapasyVitez": 7,
+                "body": [
+                  4,
+                  0
+                ]
+              },
+              {
+                "minZapasyVitez": 5,
+                "body": [
+                  3,
+                  1
+                ]
+              }
+            ],
+            "remizaBody": 2
           },
           "prvni-liga-zapad": {
-            "typ": "win-draw-loss",
+            "typ": "margin-tiered",
             "remizaMozna": true,
-            "body": {
-              "vyhra": 3,
-              "remiza": 2,
-              "prohra": 1
-            }
+            "tiers": [
+              {
+                "minZapasyVitez": 7,
+                "body": [
+                  4,
+                  0
+                ]
+              },
+              {
+                "minZapasyVitez": 5,
+                "body": [
+                  3,
+                  1
+                ]
+              }
+            ],
+            "remizaBody": 2
           },
           "prvni-liga-playoff": {
-            "typ": "win-draw-loss",
+            "typ": "margin-tiered",
             "remizaMozna": true,
-            "body": {
-              "vyhra": 3,
-              "remiza": 2,
-              "prohra": 1
-            }
+            "tiers": [
+              {
+                "minZapasyVitez": 7,
+                "body": [
+                  4,
+                  0
+                ]
+              },
+              {
+                "minZapasyVitez": 5,
+                "body": [
+                  3,
+                  1
+                ]
+              }
+            ],
+            "remizaBody": 2
           }
         },
         "zony": {
@@ -5455,11 +5507,11 @@
           ]
         },
         "bodovaniInfo": {
-          "extraliga": "<strong>Bodování:</strong> Výhra 7:0, 6:1 = 3b · Výhra 5:2, 4:3 = 2b · Prohra 3:4, 2:5 = 1b · Prohra 1:6, 0:7 = 0b",
-          "baraze": "<strong>Bodování:</strong> Výhra 7:0, 6:1 = 3b · Výhra 5:2, 4:3 = 2b · Prohra 3:4, 2:5 = 1b · Prohra 1:6, 0:7 = 0b",
-          "prvni-liga-vychod": "<strong>Bodování:</strong> Výhra (8:0–5:3) = 3b · Remíza (4:4) = 2b · Prohra (3:5–0:8) = 1b",
-          "prvni-liga-zapad": "<strong>Bodování:</strong> Výhra (8:0–5:3) = 3b · Remíza (4:4) = 2b · Prohra (3:5–0:8) = 1b",
-          "prvni-liga-playoff": "<strong>Bodování:</strong> Výhra (8:0–5:3) = 3b · Remíza (4:4) = 2b · Prohra (3:5–0:8) = 1b"
+          "extraliga": "<strong>Bodování:</strong> Výhra 7:0, 6:1 = 3b · Výhra 5:2, 4:3 = 2b · Prohra 3:4 = 1b · Prohra 2:5, 1:6, 0:7 = 0b",
+          "baraze": "<strong>Bodování:</strong> Výhra 7:0, 6:1 = 3b · Výhra 5:2, 4:3 = 2b · Prohra 3:4 = 1b · Prohra 2:5, 1:6, 0:7 = 0b",
+          "prvni-liga-vychod": "<strong>Bodování:</strong> Výhra 8:0, 7:1 = 4b · Výhra 6:2, 5:3 = 3b · Remíza (4:4) = 2b · Prohra 3:5, 2:6 = 1b · Prohra 1:7, 0:8 = 0b",
+          "prvni-liga-zapad": "<strong>Bodování:</strong> Výhra 8:0, 7:1 = 4b · Výhra 6:2, 5:3 = 3b · Remíza (4:4) = 2b · Prohra 3:5, 2:6 = 1b · Prohra 1:7, 0:8 = 0b",
+          "prvni-liga-playoff": "<strong>Bodování:</strong> Výhra 8:0, 7:1 = 4b · Výhra 6:2, 5:3 = 3b · Remíza (4:4) = 2b · Prohra 3:5, 2:6 = 1b · Prohra 1:7, 0:8 = 0b"
         },
         "serie": {
           "extraliga": {
@@ -5619,7 +5671,8 @@
               }
             ]
           }
-        }
+        },
+        "razeni": "vyhry-zapasy-sety-mice"
       },
       "zapasy": {
         "extraliga": [
@@ -17746,13 +17799,21 @@
                 ]
               },
               {
+                "minZapasyVitez": 5,
+                "body": [
+                  2,
+                  0
+                ]
+              },
+              {
                 "minZapasyVitez": 4,
                 "body": [
                   2,
                   1
                 ]
               }
-            ]
+            ],
+            "remizaBody": 1
           },
           "baraze": {
             "typ": "margin-tiered",
@@ -17766,40 +17827,84 @@
                 ]
               },
               {
+                "minZapasyVitez": 5,
+                "body": [
+                  2,
+                  0
+                ]
+              },
+              {
                 "minZapasyVitez": 4,
                 "body": [
                   2,
                   1
                 ]
               }
-            ]
+            ],
+            "remizaBody": 1
           },
           "prvni-liga-vychod": {
-            "typ": "win-draw-loss",
+            "typ": "margin-tiered",
             "remizaMozna": true,
-            "body": {
-              "vyhra": 3,
-              "remiza": 2,
-              "prohra": 1
-            }
+            "tiers": [
+              {
+                "minZapasyVitez": 7,
+                "body": [
+                  4,
+                  0
+                ]
+              },
+              {
+                "minZapasyVitez": 5,
+                "body": [
+                  3,
+                  1
+                ]
+              }
+            ],
+            "remizaBody": 2
           },
           "prvni-liga-zapad": {
-            "typ": "win-draw-loss",
+            "typ": "margin-tiered",
             "remizaMozna": true,
-            "body": {
-              "vyhra": 3,
-              "remiza": 2,
-              "prohra": 1
-            }
+            "tiers": [
+              {
+                "minZapasyVitez": 7,
+                "body": [
+                  4,
+                  0
+                ]
+              },
+              {
+                "minZapasyVitez": 5,
+                "body": [
+                  3,
+                  1
+                ]
+              }
+            ],
+            "remizaBody": 2
           },
           "prvni-liga-playoff": {
-            "typ": "win-draw-loss",
+            "typ": "margin-tiered",
             "remizaMozna": true,
-            "body": {
-              "vyhra": 3,
-              "remiza": 2,
-              "prohra": 1
-            }
+            "tiers": [
+              {
+                "minZapasyVitez": 7,
+                "body": [
+                  4,
+                  0
+                ]
+              },
+              {
+                "minZapasyVitez": 5,
+                "body": [
+                  3,
+                  1
+                ]
+              }
+            ],
+            "remizaBody": 2
           }
         },
         "zony": {
@@ -17937,11 +18042,11 @@
           ]
         },
         "bodovaniInfo": {
-          "extraliga": "<strong>Bodování:</strong> Výhra 7:0, 6:1 = 3b · Výhra 5:2, 4:3 = 2b · Prohra 3:4, 2:5 = 1b · Prohra 1:6, 0:7 = 0b",
-          "baraze": "<strong>Bodování:</strong> Výhra 7:0, 6:1 = 3b · Výhra 5:2, 4:3 = 2b · Prohra 3:4, 2:5 = 1b · Prohra 1:6, 0:7 = 0b",
-          "prvni-liga-vychod": "<strong>Bodování:</strong> Výhra (8:0–5:3) = 3b · Remíza (4:4) = 2b · Prohra (3:5–0:8) = 1b",
-          "prvni-liga-zapad": "<strong>Bodování:</strong> Výhra (8:0–5:3) = 3b · Remíza (4:4) = 2b · Prohra (3:5–0:8) = 1b",
-          "prvni-liga-playoff": "<strong>Bodování:</strong> Výhra (8:0–5:3) = 3b · Remíza (4:4) = 2b · Prohra (3:5–0:8) = 1b"
+          "extraliga": "<strong>Bodování:</strong> Výhra 7:0, 6:1 = 3b · Výhra 5:2, 4:3 = 2b · Prohra 3:4 = 1b · Prohra 2:5, 1:6, 0:7 = 0b",
+          "baraze": "<strong>Bodování:</strong> Výhra 7:0, 6:1 = 3b · Výhra 5:2, 4:3 = 2b · Prohra 3:4 = 1b · Prohra 2:5, 1:6, 0:7 = 0b",
+          "prvni-liga-vychod": "<strong>Bodování:</strong> Výhra 8:0, 7:1 = 4b · Výhra 6:2, 5:3 = 3b · Remíza (4:4) = 2b · Prohra 3:5, 2:6 = 1b · Prohra 1:7, 0:8 = 0b",
+          "prvni-liga-zapad": "<strong>Bodování:</strong> Výhra 8:0, 7:1 = 4b · Výhra 6:2, 5:3 = 3b · Remíza (4:4) = 2b · Prohra 3:5, 2:6 = 1b · Prohra 1:7, 0:8 = 0b",
+          "prvni-liga-playoff": "<strong>Bodování:</strong> Výhra 8:0, 7:1 = 4b · Výhra 6:2, 5:3 = 3b · Remíza (4:4) = 2b · Prohra 3:5, 2:6 = 1b · Prohra 1:7, 0:8 = 0b"
         },
         "serie": {
           "extraliga": {
@@ -18101,7 +18206,8 @@
               }
             ]
           }
-        }
+        },
+        "razeni": "vyhry-zapasy-sety-mice"
       },
       "zapasy": {
         "extraliga": [
@@ -28396,13 +28502,21 @@
                 ]
               },
               {
+                "minZapasyVitez": 5,
+                "body": [
+                  2,
+                  0
+                ]
+              },
+              {
                 "minZapasyVitez": 4,
                 "body": [
                   2,
                   1
                 ]
               }
-            ]
+            ],
+            "remizaBody": 1
           },
           "baraze": {
             "typ": "margin-tiered",
@@ -28416,40 +28530,84 @@
                 ]
               },
               {
+                "minZapasyVitez": 5,
+                "body": [
+                  2,
+                  0
+                ]
+              },
+              {
                 "minZapasyVitez": 4,
                 "body": [
                   2,
                   1
                 ]
               }
-            ]
+            ],
+            "remizaBody": 1
           },
           "prvni-liga-vychod": {
-            "typ": "win-draw-loss",
+            "typ": "margin-tiered",
             "remizaMozna": true,
-            "body": {
-              "vyhra": 3,
-              "remiza": 2,
-              "prohra": 1
-            }
+            "tiers": [
+              {
+                "minZapasyVitez": 7,
+                "body": [
+                  4,
+                  0
+                ]
+              },
+              {
+                "minZapasyVitez": 5,
+                "body": [
+                  3,
+                  1
+                ]
+              }
+            ],
+            "remizaBody": 2
           },
           "prvni-liga-zapad": {
-            "typ": "win-draw-loss",
+            "typ": "margin-tiered",
             "remizaMozna": true,
-            "body": {
-              "vyhra": 3,
-              "remiza": 2,
-              "prohra": 1
-            }
+            "tiers": [
+              {
+                "minZapasyVitez": 7,
+                "body": [
+                  4,
+                  0
+                ]
+              },
+              {
+                "minZapasyVitez": 5,
+                "body": [
+                  3,
+                  1
+                ]
+              }
+            ],
+            "remizaBody": 2
           },
           "prvni-liga-playoff": {
-            "typ": "win-draw-loss",
+            "typ": "margin-tiered",
             "remizaMozna": true,
-            "body": {
-              "vyhra": 3,
-              "remiza": 2,
-              "prohra": 1
-            }
+            "tiers": [
+              {
+                "minZapasyVitez": 7,
+                "body": [
+                  4,
+                  0
+                ]
+              },
+              {
+                "minZapasyVitez": 5,
+                "body": [
+                  3,
+                  1
+                ]
+              }
+            ],
+            "remizaBody": 2
           }
         },
         "zony": {
@@ -28587,11 +28745,11 @@
           ]
         },
         "bodovaniInfo": {
-          "extraliga": "<strong>Bodování:</strong> Výhra 7:0, 6:1 = 3b · Výhra 5:2, 4:3 = 2b · Prohra 3:4, 2:5 = 1b · Prohra 1:6, 0:7 = 0b",
-          "baraze": "<strong>Bodování:</strong> Výhra 7:0, 6:1 = 3b · Výhra 5:2, 4:3 = 2b · Prohra 3:4, 2:5 = 1b · Prohra 1:6, 0:7 = 0b",
-          "prvni-liga-vychod": "<strong>Bodování:</strong> Výhra (8:0–5:3) = 3b · Remíza (4:4) = 2b · Prohra (3:5–0:8) = 1b",
-          "prvni-liga-zapad": "<strong>Bodování:</strong> Výhra (8:0–5:3) = 3b · Remíza (4:4) = 2b · Prohra (3:5–0:8) = 1b",
-          "prvni-liga-playoff": "<strong>Bodování:</strong> Výhra (8:0–5:3) = 3b · Remíza (4:4) = 2b · Prohra (3:5–0:8) = 1b"
+          "extraliga": "<strong>Bodování:</strong> Výhra 7:0, 6:1 = 3b · Výhra 5:2, 4:3 = 2b · Prohra 3:4 = 1b · Prohra 2:5, 1:6, 0:7 = 0b",
+          "baraze": "<strong>Bodování:</strong> Výhra 7:0, 6:1 = 3b · Výhra 5:2, 4:3 = 2b · Prohra 3:4 = 1b · Prohra 2:5, 1:6, 0:7 = 0b",
+          "prvni-liga-vychod": "<strong>Bodování:</strong> Výhra 8:0, 7:1 = 4b · Výhra 6:2, 5:3 = 3b · Remíza (4:4) = 2b · Prohra 3:5, 2:6 = 1b · Prohra 1:7, 0:8 = 0b",
+          "prvni-liga-zapad": "<strong>Bodování:</strong> Výhra 8:0, 7:1 = 4b · Výhra 6:2, 5:3 = 3b · Remíza (4:4) = 2b · Prohra 3:5, 2:6 = 1b · Prohra 1:7, 0:8 = 0b",
+          "prvni-liga-playoff": "<strong>Bodování:</strong> Výhra 8:0, 7:1 = 4b · Výhra 6:2, 5:3 = 3b · Remíza (4:4) = 2b · Prohra 3:5, 2:6 = 1b · Prohra 1:7, 0:8 = 0b"
         },
         "serie": {
           "extraliga": {
@@ -28751,7 +28909,8 @@
               }
             ]
           }
-        }
+        },
+        "razeni": "zapasy-sety-mice"
       },
       "zapasy": {
         "extraliga": [
@@ -39468,13 +39627,21 @@
                 ]
               },
               {
+                "minZapasyVitez": 5,
+                "body": [
+                  2,
+                  0
+                ]
+              },
+              {
                 "minZapasyVitez": 4,
                 "body": [
                   2,
                   1
                 ]
               }
-            ]
+            ],
+            "remizaBody": 1
           },
           "baraze": {
             "typ": "margin-tiered",
@@ -39488,40 +39655,105 @@
                 ]
               },
               {
+                "minZapasyVitez": 5,
+                "body": [
+                  2,
+                  0
+                ]
+              },
+              {
                 "minZapasyVitez": 4,
                 "body": [
                   2,
                   1
                 ]
               }
-            ]
+            ],
+            "remizaBody": 1
           },
           "prvni-liga-vychod": {
-            "typ": "win-draw-loss",
-            "remizaMozna": true,
-            "body": {
-              "vyhra": 3,
-              "remiza": 2,
-              "prohra": 1
-            }
+            "typ": "margin-tiered",
+            "remizaMozna": false,
+            "tiers": [
+              {
+                "minZapasyVitez": 6,
+                "body": [
+                  3,
+                  0
+                ]
+              },
+              {
+                "minZapasyVitez": 5,
+                "body": [
+                  2,
+                  0
+                ]
+              },
+              {
+                "minZapasyVitez": 4,
+                "body": [
+                  2,
+                  1
+                ]
+              }
+            ],
+            "remizaBody": 1
           },
           "prvni-liga-zapad": {
-            "typ": "win-draw-loss",
-            "remizaMozna": true,
-            "body": {
-              "vyhra": 3,
-              "remiza": 2,
-              "prohra": 1
-            }
+            "typ": "margin-tiered",
+            "remizaMozna": false,
+            "tiers": [
+              {
+                "minZapasyVitez": 6,
+                "body": [
+                  3,
+                  0
+                ]
+              },
+              {
+                "minZapasyVitez": 5,
+                "body": [
+                  2,
+                  0
+                ]
+              },
+              {
+                "minZapasyVitez": 4,
+                "body": [
+                  2,
+                  1
+                ]
+              }
+            ],
+            "remizaBody": 1
           },
           "prvni-liga-playoff": {
-            "typ": "win-draw-loss",
-            "remizaMozna": true,
-            "body": {
-              "vyhra": 3,
-              "remiza": 2,
-              "prohra": 1
-            }
+            "typ": "margin-tiered",
+            "remizaMozna": false,
+            "tiers": [
+              {
+                "minZapasyVitez": 6,
+                "body": [
+                  3,
+                  0
+                ]
+              },
+              {
+                "minZapasyVitez": 5,
+                "body": [
+                  2,
+                  0
+                ]
+              },
+              {
+                "minZapasyVitez": 4,
+                "body": [
+                  2,
+                  1
+                ]
+              }
+            ],
+            "remizaBody": 1
           }
         },
         "zony": {
@@ -39673,11 +39905,11 @@
           ]
         },
         "bodovaniInfo": {
-          "extraliga": "<strong>Bodování:</strong> Výhra 7:0, 6:1 = 3b · Výhra 5:2, 4:3 = 2b · Prohra 3:4, 2:5 = 1b · Prohra 1:6, 0:7 = 0b",
-          "baraze": "<strong>Bodování:</strong> Výhra 7:0, 6:1 = 3b · Výhra 5:2, 4:3 = 2b · Prohra 3:4, 2:5 = 1b · Prohra 1:6, 0:7 = 0b",
-          "prvni-liga-vychod": "<strong>Bodování:</strong> Výhra (8:0–5:3) = 3b · Remíza (4:4) = 2b · Prohra (3:5–0:8) = 1b",
-          "prvni-liga-zapad": "<strong>Bodování:</strong> Výhra (8:0–5:3) = 3b · Remíza (4:4) = 2b · Prohra (3:5–0:8) = 1b",
-          "prvni-liga-playoff": "<strong>Bodování:</strong> Výhra (8:0–5:3) = 3b · Remíza (4:4) = 2b · Prohra (3:5–0:8) = 1b"
+          "extraliga": "<strong>Bodování:</strong> Výhra 7:0, 6:1 = 3b · Výhra 5:2, 4:3 = 2b · Prohra 3:4 = 1b · Prohra 2:5, 1:6, 0:7 = 0b",
+          "baraze": "<strong>Bodování:</strong> Výhra 7:0, 6:1 = 3b · Výhra 5:2, 4:3 = 2b · Prohra 3:4 = 1b · Prohra 2:5, 1:6, 0:7 = 0b",
+          "prvni-liga-vychod": "<strong>Bodování:</strong> Výhra 7:0, 6:1 = 3b · Výhra 5:2, 4:3 = 2b · Prohra 3:4 = 1b · Prohra 2:5, 1:6, 0:7 = 0b",
+          "prvni-liga-zapad": "<strong>Bodování:</strong> Výhra 7:0, 6:1 = 3b · Výhra 5:2, 4:3 = 2b · Prohra 3:4 = 1b · Prohra 2:5, 1:6, 0:7 = 0b",
+          "prvni-liga-playoff": "<strong>Bodování:</strong> Výhra 7:0, 6:1 = 3b · Výhra 5:2, 4:3 = 2b · Prohra 3:4 = 1b · Prohra 2:5, 1:6, 0:7 = 0b"
         },
         "serie": {
           "extraliga": {
@@ -39837,7 +40069,8 @@
               }
             ]
           }
-        }
+        },
+        "razeni": "zapasy-sety-mice"
       },
       "zapasy": {
         "extraliga": [
