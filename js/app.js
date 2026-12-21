@@ -713,6 +713,13 @@ const App = {
         };
 
         const finalTeams = seriesTeams('F');
+        const konfig = Data.getKonfigurace(this.aktualni_rocnik) || {};
+        if (finalTeams.size === 0 && konfig.extraliga_playoff === 'none' && zapasy.length) {
+            // bez play-off: konečné pořadí = tabulka
+            const tab = Statistics.vypocitejTabulku('extraliga');
+            const tymy = Statistics.seraditTymyPodleTabulky(tab, 'extraliga').map(t => t.nazev || t);
+            return this._heroKarta(tymy.slice(0, 4).map((t, i) => [i + 1, t]));
+        }
         if (finalTeams.size === 0) return null;
 
         // Vítěze série bere z pavouka (Playoff), který umí i remízu 4:4
@@ -752,6 +759,11 @@ const App = {
         } else {
             sfLosers.slice(0, 2).forEach(t => poradi.push(['3.–4', t]));
         }
+        return this._heroKarta(poradi);
+    },
+
+    _heroKarta(poradi) {
+        const sezóna = this.aktualni_rocnik || Data.rocnik || '';
         const radky = poradi.map(([pos, tym], i) =>
             '<li class="hero-row' + (i === 0 ? ' hero-row-champion' : '') + '" onclick="Modals.zobrazitDetailTymu(\'' + Statistics.escapeAttr(tym) + '\')">' +
             '<span class="hero-pos">' + pos + '.</span>' + Table.logoHtml(tym) +

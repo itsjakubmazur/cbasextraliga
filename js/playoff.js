@@ -13,7 +13,12 @@ const Playoff = {
     // 1. liga má společný pavouk pro Východ i Západ, takže musí být
     // dohrané obě skupiny.
     jeDostupne(soutez) {
-        if (App.aktualni_rocnik) return true;
+        if (App.aktualni_rocnik) {
+            // 2001/02–2004/05: bez play-off, o mistrovi rozhodla tabulka dvoukolové soutěže
+            const k = Data.getKonfigurace(App.aktualni_rocnik) || {};
+            if (soutez === 'extraliga' && k.extraliga_playoff === 'none') return false;
+            return true;
+        }
         const jeLiga = soutez === 'prvni-liga-vychod' || soutez === 'prvni-liga-zapad';
         const skupiny = jeLiga ? ['prvni-liga-vychod', 'prvni-liga-zapad'] : [soutez];
         const maPlayoffUtkani = skupiny.some(s => (Data.zapasy[s] || []).some(z => Statistics.isPlayoffKolo(z.kolo))) ||
