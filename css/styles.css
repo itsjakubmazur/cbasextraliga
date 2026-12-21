@@ -1636,6 +1636,62 @@ body {
     font-weight: 700;
 }
 
+/* Rozbalovací řádek se staršími ročníky */
+.rocnik-toggle {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    width: 100%;
+    margin-top: 2px;
+    padding: 7px 10px;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--muted);
+    font: inherit;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+    transition: background 0.12s, color 0.12s;
+}
+.rocnik-toggle:hover { background: var(--surface2); color: var(--text2); }
+.rocnik-toggle:focus-visible,
+.sidebar-rocnik-btns .rocnik-btn:focus-visible {
+    outline: 2px solid var(--cba-red);
+    outline-offset: -2px;
+}
+.rocnik-toggle-count {
+    font-size: 0.68rem;
+    font-weight: 700;
+    line-height: 1;
+    padding: 2px 6px;
+    border-radius: 9999px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    font-variant-numeric: tabular-nums;
+}
+.rocnik-toggle-chevron {
+    margin-left: auto;
+    flex-shrink: 0;
+    transition: transform 0.18s ease;
+}
+.rocnik-toggle[aria-expanded="true"] .rocnik-toggle-chevron { transform: rotate(180deg); }
+
+.rocnik-starsi {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    padding: 2px 0 4px;
+}
+.rocnik-starsi[hidden] { display: none; }
+.sidebar-rocnik-btns .rocnik-starsi .rocnik-btn {
+    text-align: center;
+    padding: 6px 0;
+    font-size: 0.74rem;
+    font-variant-numeric: tabular-nums;
+}
+
 .sidebar-nav {
     display: flex;
     flex-direction: column;
@@ -1890,6 +1946,38 @@ body.dark-mode .hero-champion-name { color: #f59e0b; }
         background: var(--red-bg) !important;
         color: var(--cba-red) !important;
         border-color: var(--cba-red) !important;
+    }
+    /* Na mobilu jsou ročníky vodorovná řada: starší se po rozbalení
+       přidají do řady za tlačítko, místo mřížky. */
+    .rocnik-toggle {
+        width: auto;
+        flex-shrink: 0;
+        margin-top: 0;
+        padding: 4px 8px 4px 10px;
+        border-radius: 20px;
+        border: 1px dashed var(--border);
+        font-size: 0.72rem;
+        white-space: nowrap;
+        gap: 4px;
+    }
+    .rocnik-toggle .rocnik-toggle-label { display: none; }
+    .rocnik-toggle .rocnik-toggle-count::before { content: 'Starší '; font-weight: 600; }
+    .rocnik-toggle-count {
+        padding: 0;
+        border: none;
+        background: transparent;
+        font-size: 0.72rem;
+    }
+    .rocnik-toggle-chevron { margin-left: 0; transform: rotate(-90deg); }
+    .rocnik-toggle[aria-expanded="true"] .rocnik-toggle-chevron { transform: rotate(90deg); }
+    .rocnik-starsi {
+        display: flex;
+        gap: 4px;
+        padding: 0;
+    }
+    .sidebar-rocnik-btns .rocnik-starsi .rocnik-btn {
+        padding: 4px 10px;
+        font-size: 0.72rem;
     }
 
     .sidebar-nav {
