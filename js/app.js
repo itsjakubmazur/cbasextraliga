@@ -715,8 +715,15 @@ const App = {
         const finalTeams = seriesTeams('F');
         if (finalTeams.size === 0) return null;
 
+        // Vítěze série bere z pavouka (Playoff), který umí i remízu 4:4
+        // rozhodnutou sety (serie.priRemizeSety, ročníky do 2014/15).
+        const serie = (typeof Playoff !== 'undefined' && Playoff.getPlayoffResults)
+            ? Object.values(Playoff.getPlayoffResults('extraliga') || {}) : [];
+        const vitezSerie = (kola) => serie.find(r => kola.includes(kNorm(r.kolo)) && r.vitez) || null;
+
         const finalWins = seriesWins('F');
-        const vitez = Object.entries(finalWins).sort((a, b) => b[1] - a[1])[0]?.[0];
+        const fSerie = vitezSerie(['F']);
+        const vitez = fSerie ? fSerie.vitez : Object.entries(finalWins).sort((a, b) => b[1] - a[1])[0]?.[0];
         if (!vitez) return null;
 
         const druhy = [...finalTeams].find(t => t !== vitez) || null;
@@ -731,8 +738,9 @@ const App = {
         const p3Wins = { ...seriesWins('3M'), ...seriesWins('P3') };
         let treti = null, ctvrty = null;
         if (p3Teams.size > 0) {
+            const p3Serie = vitezSerie(['3M', 'P3']);
             const p3Sorted = Object.entries(p3Wins).sort((a, b) => b[1] - a[1]);
-            treti = p3Sorted[0]?.[0] || [...p3Teams][0];
+            treti = p3Serie ? p3Serie.vitez : (p3Sorted[0]?.[0] || [...p3Teams][0]);
             ctvrty = [...p3Teams].find(t => t !== treti) || null;
         }
 
