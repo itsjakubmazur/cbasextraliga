@@ -252,28 +252,32 @@ const Playoff = {
         });
         Object.values(serie).forEach(r => this._vypocitejSerii(r, this._aktualniSerieConfig('baraze')));
 
-        // Build standings table
+        // Build standings table (výhra 2b, remíza 1b - remízy 4:4 bez nastaveného zápasu do 2014/15)
         const body = {};
         Object.values(serie).forEach(r => {
-            [r.tym1, r.tym2].forEach(t => { if (!body[t]) body[t] = { body: 0, v: 0, p: 0 }; });
+            [r.tym1, r.tym2].forEach(t => { if (!body[t]) body[t] = { body: 0, v: 0, r: 0, p: 0, zv: 0, zp: 0 }; });
+            if (r.skore1 === undefined) return;
+            body[r.tym1].zv += r.skore1; body[r.tym1].zp += r.skore2;
+            body[r.tym2].zv += r.skore2; body[r.tym2].zp += r.skore1;
             if (r.vitez) {
                 body[r.vitez].body += 2;
                 body[r.vitez].v++;
                 body[r.porazeny].p++;
-            } else if (r.skore1 !== undefined) {
-                // No winner yet
-                body[r.tym1].body += 0;
-                body[r.tym2].body += 0;
+            } else if (r.skore1 === r.skore2 && r.odehranoHer > 0) {
+                [r.tym1, r.tym2].forEach(t => { body[t].body += 1; body[t].r++; });
             }
         });
-        const tymy = Object.keys(body).sort((a, b) => body[b].body - body[a].body);
+        const tymy = Object.keys(body).sort((a, b) =>
+            body[b].body - body[a].body || (body[b].zv - body[b].zp) - (body[a].zv - body[a].zp));
+        const maRemizy = tymy.some(t => body[t].r > 0);
 
         const standingsRows = tymy.map((t, i) => {
             return '<tr class="' + (i === 0 ? 'rr-winner-row' : '') + '">' +
                 '<td>' + (i + 1) + '</td>' +
                 '<td>' + Statistics.escapeHtml(t) + '</td>' +
-                '<td style="text-align:center">' + (body[t].v + body[t].p) + '</td>' +
+                '<td style="text-align:center">' + (body[t].v + body[t].r + body[t].p) + '</td>' +
                 '<td class="rr-win" style="text-align:center">' + body[t].v + '</td>' +
+                (maRemizy ? '<td style="text-align:center">' + body[t].r + '</td>' : '') +
                 '<td class="rr-loss" style="text-align:center">' + body[t].p + '</td>' +
                 '<td style="text-align:center;font-weight:700">' + body[t].body + '</td>' +
                 '</tr>';
@@ -283,7 +287,7 @@ const Playoff = {
             '<div class="rr-section-title">Tabulka baráže</div>' +
             '<table class="rr-table"><thead><tr>' +
             '<th>#</th><th style="text-align:left">Tým</th>' +
-            '<th>U</th><th>V</th><th>P</th><th>Body</th>' +
+            '<th>U</th><th>V</th>' + (maRemizy ? '<th>R</th>' : '') + '<th>P</th><th>Body</th>' +
             '</tr></thead><tbody>' + standingsRows + '</tbody></table>' +
             (tymy[0] ? '<div class="playoff-winner-small">✓ Vítěz: ' + Statistics.escapeHtml(tymy[0]) + '</div>' : '') +
             '</div>';
@@ -518,8 +522,29 @@ const Playoff = {
         const remiza = v1 === cfg.remizaPri && v2 === cfg.remizaPri && odehranoHer >= 2 * cfg.remizaPri;
         const rozhodnutZZ = odehranoHer >= cfg.celkemHer &&
             ((v1 === cfg.remizaPri + 1 && v2 === cfg.remizaPri) || (v2 === cfg.remizaPri + 1 && v1 === cfg.remizaPri));
-        r.zlatyZapas = remiza || rozhodnutZZ;
+        r.zlatyZapas = !cfg.bezNastaveni && (remiza || rozhodnutZZ);
         r.vitez = v1 > v2 ? r.tym1 : (v2 > v1 ? r.tym2 : null);
+        // Do 2014/15 se nastavený zápas nehrál: při remíze postupoval tým
+        // s lepším poměrem setů, pak míčů (serie.priRemizeSety). serie.bezNastaveni
+        // vypne odznak zlatého zápasu u remízy 4:4.
+        if (!r.vitez && cfg.priRemizeSety && odehranoHer >= 2 * cfg.remizaPri) {
+            let s1 = 0, s2 = 0, m1 = 0, m2 = 0;
+            r.zapasy.forEach(z => {
+                if (Statistics.isNeodehrano(z) || !z.sety) return;
+                const jeTym1Domaci = z.tymDomaci === r.tym1;
+                z.sety.split(',').forEach(set => {
+                    const [a, b] = set.trim().split(':').map(Number);
+                    if (isNaN(a) || isNaN(b)) return;
+                    const [x, y] = jeTym1Domaci ? [a, b] : [b, a];
+                    m1 += x; m2 += y;
+                    if (x > y) s1++; else s2++;
+                });
+            });
+            r.zlatyZapas = false;
+            r.rozhodnutoSety = s1 + ':' + s2 + (s1 === s2 ? ' (míče ' + m1 + ':' + m2 + ')' : '');
+            if (s1 !== s2) r.vitez = s1 > s2 ? r.tym1 : r.tym2;
+            else if (m1 !== m2) r.vitez = m1 > m2 ? r.tym1 : r.tym2;
+        }
         r.porazeny = r.vitez ? (r.vitez === r.tym1 ? r.tym2 : r.tym1) : null;
     },
 
