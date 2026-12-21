@@ -2,6 +2,7 @@
 // statického webu), aby admin po publikaci vždy viděl skutečně poslední stav,
 // i těsně po předchozí publikaci než doběhne redeploy.
 const { requireAuth } = require('./_lib/auth');
+const { sendJson } = require('./_lib/body');
 
 const OWNER = 'itsjakubmazur';
 const REPO = 'cbasextraliga';
@@ -22,7 +23,7 @@ module.exports = async function handler(req, res) {
     if (!r.ok) throw new Error(`GitHub raw fetch selhal (${r.status})`);
     const data = await r.json();
     res.setHeader('Cache-Control', 'no-store');
-    res.status(200).json(data);
+    sendJson(req, res, 200, data);
   } catch (err) {
     res.status(502).json({ error: 'Nepodařilo se načíst aktuální data', detail: String(err.message || err) });
   }

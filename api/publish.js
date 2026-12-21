@@ -1,4 +1,5 @@
 const { requireAuth } = require('./_lib/auth');
+const { readJsonBody } = require('./_lib/body');
 
 const OWNER = 'itsjakubmazur';
 const REPO = 'cbasextraliga';
@@ -27,13 +28,12 @@ module.exports = async function handler(req, res) {
   }
   if (!requireAuth(req, res)) return;
 
-  let body = req.body;
-  if (typeof body === 'string') {
-    try {
-      body = JSON.parse(body);
-    } catch {
-      body = {};
-    }
+  let body;
+  try {
+    body = await readJsonBody(req);
+  } catch (err) {
+    res.status(400).json({ error: 'Data k publikování se nepodařilo přečíst', detail: String(err.message || err) });
+    return;
   }
 
   const data = body && body.data;
