@@ -29,7 +29,6 @@ const Statistics = {
         'BaC Kladno':                      'Kladno',
         'SKB Český Krumlov':               'Krumlov',
         'TJ Sokol Radotín':                'Radotín',
-        'Sokol Radotín Meteor Praha':      'Radotín',
         'TJ Astra ZM Praha':               'Astra ZM',
         'TJ Astra Zahradní Město':         'Astra ZM',
         'TJ Slovan Vesec':                 'Vesec',

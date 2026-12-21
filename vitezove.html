@@ -187,7 +187,7 @@
                     : escapeHtml(v.sezona);
                 return '<tr class="stats-row' + (nehrano ? ' roster-row-inactive' : '') + '">' +
                     '<td class="stats-cell champions-season">' + seasonHtml + '</td>' +
-                    '<td class="stats-cell stats-name">' + (nehrano ? escapeHtml(v.tym) : '<span class="match-tym">' + logoHtml(v.tym) + escapeHtml(dobovy || v.tym) + '</span>') + '</td>' +
+                    '<td class="stats-cell stats-name">' + (nehrano ? escapeHtml(v.tym) : '<span class="match-tym">' + logoHtml(v.tym) + escapeHtml(dobovy || v.dobovyNazev || v.tym) + '</span>') + '</td>' +
                     '</tr>';
             }).join('');
         }
