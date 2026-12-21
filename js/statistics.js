@@ -46,7 +46,7 @@ const Statistics = {
     isPlayoffKolo(kolo) {
         if (!kolo) return false;
         const k = kolo.replace(/\.$/, '').trim().toUpperCase();
-        return ['QF', 'SF', 'F', 'P5', '3M', 'P3', 'RR'].includes(k);
+        return ['QF', 'SF', 'F', 'P5', '3M', 'P3', 'RR', 'NB', 'NS'].includes(k);
     },
 
     // Normalize kolo code: P3 → 3M (user enters "P3" for 3rd place matches)
@@ -57,7 +57,7 @@ const Statistics = {
 
     playoffKoloNazev(kolo) {
         const k = this.normalizeKolo(kolo);
-        const nazvy = { 'QF': 'Čtvrtfinále', 'SF': 'Semifinále', 'F': 'Finále', 'P5': 'O 5. místo', '3M': 'O 3. místo', 'RR': 'Baráž' };
+        const nazvy = { 'QF': 'Čtvrtfinále', 'SF': 'Semifinále', 'F': 'Finále', 'P5': 'O 5. místo', '3M': 'O 3. místo', 'RR': 'Baráž', 'NB': 'Nadstavba o baráž', 'NS': 'Nadstavba o sestup' };
         return nazvy[k] || kolo;
     },
 
@@ -422,7 +422,9 @@ const Statistics = {
         return out;
     },
 
-    vypocitejTabulku(aktualni_soutez, doKola = null, konfig = null) {
+    // jenKola: tabulka jen z utkání těchto kol (např. ['NB'] pro nadstavbu
+    // 1. ligy 2010–2020); bez něj se počítá základní část.
+    vypocitejTabulku(aktualni_soutez, doKola = null, konfig = null, jenKola = null) {
         const tabulka = {};
         const utkani = {};
         const odehranaUtkani = []; // pro kritérium vzájemných utkání
@@ -431,13 +433,15 @@ const Statistics = {
             || (aktualni_soutez.includes('prvni-liga') ? this._FALLBACK_BODOVANI.prvniLiga : this._FALLBACK_BODOVANI.extraliga);
 
         Data.zapasy[aktualni_soutez].forEach(zapas => {
+            if (jenKola) { if (!jenKola.includes(zapas.kolo)) return; }
             // Skip playoff matches in regular season table
-            if (this.isPlayoffKolo(zapas.kolo)) return;
+            else if (this.isPlayoffKolo(zapas.kolo)) return;
             if (doKola !== null) {
                 const k = parseInt(zapas.kolo);
                 if (isNaN(k) || k > doKola) return;
             }
-            const klic = zapas.kolo + '-' + zapas.tymDomaci + '-' + zapas.tymHoste;
+            // V nadstavbě se dvojice potká dvakrát i se stejným domácím - rozliší datum.
+            const klic = zapas.kolo + '-' + zapas.tymDomaci + '-' + zapas.tymHoste + (jenKola ? '-' + zapas.datum : '');
             if (!utkani[klic]) utkani[klic] = {
                 kolo: zapas.kolo,
                 domaci: zapas.tymDomaci,
@@ -515,7 +519,7 @@ const Statistics = {
         // Pridavaji se az na konec, aby se nezmenilo poradi pri shode bodu.
         // Jen pro zivou sezonu - archivy maji v tymy[] i soutez, ze ktere se
         // uchovalo jen play-off, a tam ma tabulka zakladni casti zustat prazdna.
-        const zivaSezona = !App.aktualni_rocnik || App.aktualni_rocnik === 'current';
+        const zivaSezona = !jenKola && !App.aktualni_rocnik || App.aktualni_rocnik === 'current';
         if (zivaSezona) (Data.tymy[aktualni_soutez] || []).forEach(tym => {
             if (!tabulka[tym]) tabulka[tym] = {
                 utkani: 0, vyhry: 0, remizy: 0, prohry: 0,

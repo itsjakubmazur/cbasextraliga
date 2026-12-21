@@ -387,7 +387,7 @@ const App = {
             document.getElementById('tabulkaPlayoffTitle').textContent = this.podtitulTabulky();
         } else if (pohled === 'playoff') {
             playoffObsah.style.display = 'block';
-            document.getElementById('tabulkaPlayoffTitle').textContent = 'Play-off';
+            document.getElementById('tabulkaPlayoffTitle').textContent = this._nazevPlayoff();
             Playoff.render(this.aktualni_soutez);
             Playoff.drawConnectors();
         } else if (pohled === 'baraze') {
@@ -398,11 +398,21 @@ const App = {
         if (this._pripraveno) Table.animujVstup({ zakladni: tabulkaObsah, playoff: playoffObsah, baraze: barazeObsah }[pohled]);
     },
 
+    // 1. liga 2010–2020 místo play-off hrála nadstavbu (kola NB/NS)
+    _maNadstavbu(soutez) {
+        return (Data.zapasy[soutez] || []).some(z => z.kolo === 'NB' || z.kolo === 'NS');
+    },
+
+    _nazevPlayoff() {
+        return this._maNadstavbu(this.aktualni_soutez) ? 'Nadstavba' : 'Play-off';
+    },
+
     aktualizovatPohledToggle() {
         const btnZakladni = document.getElementById('viewToggleZakladni');
         const btnPlayoff = document.getElementById('viewTogglePlayoff');
         const btnBaraze = document.getElementById('viewToggleBaraze');
         if (!btnZakladni || !btnPlayoff) return;
+        btnPlayoff.textContent = this._nazevPlayoff();
 
         btnZakladni.classList.toggle('active', this.aktualni_pohled === 'zakladni');
         btnPlayoff.classList.toggle('active', this.aktualni_pohled === 'playoff');
@@ -508,7 +518,7 @@ const App = {
             document.getElementById('tabulkaObsah').style.display = 'none';
             document.getElementById('playoffObsah').style.display = 'block';
             document.getElementById('barazeObsah').style.display = 'none';
-            document.getElementById('tabulkaPlayoffTitle').textContent = 'Play-off';
+            document.getElementById('tabulkaPlayoffTitle').textContent = this._nazevPlayoff();
             Playoff.render(this.aktualni_soutez);
             Playoff.drawConnectors();
         } else if (this.aktualni_pohled === 'baraze') {

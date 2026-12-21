@@ -12,7 +12,7 @@ const Modals = {
             if (!isNaN(aNum) && !isNaN(bNum)) return aNum - bNum;
             if (!isNaN(aNum)) return -1;
             if (!isNaN(bNum)) return 1;
-            const order = { 'QF': 1, 'SF': 2, 'F': 3, 'P5': 4 };
+            const order = { 'QF': 1, 'SF': 2, 'F': 3, 'P5': 4, 'NB': 5, 'NS': 6 };
             return (order[a] || 99) - (order[b] || 99);
         });
     },

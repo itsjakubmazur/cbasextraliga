@@ -36,7 +36,7 @@ const Filters = {
     },
 
     vybrátPlayoff() {
-        const playoffKola = new Set(['QF', 'SF', 'F', 'P5']);
+        const playoffKola = new Set(['QF', 'SF', 'F', 'P5', '3M', 'NB', 'NS']);
         App.vybrana_kola = playoffKola;
         App.aktualizovatKolaCheckboxy();
         App.zobrazitData();
@@ -75,7 +75,7 @@ const Filters = {
 
         vsechnaKola.sort((a, b) => parseInt(a) - parseInt(b));
 
-        const playoffKola = ['QF', 'SF', 'F', 'P5'];
+        const playoffKola = ['QF', 'SF', 'F', 'P5', '3M', 'NB', 'NS'];
         const playoffAktivni = playoffKola.some(k => vybrana_kola.has(k));
         const playoffChecked = vybrana_kola.size === 0 || playoffAktivni;
 
@@ -94,7 +94,7 @@ const Filters = {
     },
 
     togglePlayoff(checked) {
-        const playoffKola = ['QF', 'SF', 'F', 'P5'];
+        const playoffKola = ['QF', 'SF', 'F', 'P5', '3M', 'NB', 'NS'];
         if (checked) {
             playoffKola.forEach(k => App.vybrana_kola.add(k));
         } else {

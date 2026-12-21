@@ -15,8 +15,69 @@ const Playoff = {
     render(aktualni_soutez) {
         const container = document.getElementById('playoffObsah');
         if (!container) return;
+        if (App._maNadstavbu(aktualni_soutez)) {
+            container.innerHTML = this.renderNadstavba(aktualni_soutez);
+            return;
+        }
         const typ = aktualni_soutez.includes('prvni-liga') ? 'liga' : 'extraliga';
         container.innerHTML = this.renderByKonfigurace(typ);
+    },
+
+    // ── Nadstavba 1. ligy (2010–2020) ────────────────────────────────────────
+    // Po základní části se skupina rozdělila: horní týmy hrály "o baráž",
+    // dolní "o sestup" (kola NB / NS). Každá část má vlastní tabulku jen
+    // z utkání nadstavby, pod ní výsledky utkání.
+    renderNadstavba(soutez) {
+        const casti = [['NB', 'Nadstavba o baráž'], ['NS', 'Nadstavba o sestup']];
+        const serieCfg = this._aktualniSerieConfig(soutez);
+        return '<div class="baraze-wrapper">' + casti.map(([kolo, nazev]) => {
+            const zapasy = (Data.zapasy[soutez] || []).filter(z => z.kolo === kolo);
+            if (zapasy.length === 0) return '';
+            const tab = Statistics.vypocitejTabulku(soutez, null, null, [kolo]);
+            const tymy = Statistics.seraditTymyPodleTabulky(tab);
+            const rows = tymy.map((t, i) => {
+                const r = tab[t];
+                return '<tr class="' + (kolo === 'NB' && i === 0 ? 'rr-winner-row' : '') + '">' +
+                    '<td>' + (i + 1) + '</td>' +
+                    '<td>' + Statistics.escapeHtml(t) + '</td>' +
+                    '<td style="text-align:center">' + r.utkani + '</td>' +
+                    '<td class="rr-win" style="text-align:center">' + r.vyhry + '</td>' +
+                    '<td style="text-align:center">' + r.remizy + '</td>' +
+                    '<td class="rr-loss" style="text-align:center">' + r.prohry + '</td>' +
+                    '<td style="text-align:center">' + r.zapasyV + ':' + r.zapasyP + '</td>' +
+                    '<td style="text-align:center;font-weight:700">' + r.body + '</td>' +
+                    '</tr>';
+            }).join('');
+
+            const utkani = {};
+            zapasy.forEach(z => {
+                const klic = z.datum + '|' + z.tymDomaci + '|' + z.tymHoste;
+                if (!utkani[klic]) utkani[klic] = { tym1: z.tymDomaci, tym2: z.tymHoste, kolo, zapasy: [] };
+                utkani[klic].zapasy.push(z);
+            });
+            const boxy = Object.keys(utkani).sort().map(klic => {
+                const r = utkani[klic];
+                this._vypocitejSerii(r, serieCfg);
+                const key = 'NADSTAVBA-' + soutez + '-' + klic;
+                this._matchDetails[key] = r;
+                const cls = (t) => r.vitez === t ? 'playoff-team-green' : (r.vitez ? 'playoff-team-red' : 'playoff-team-blue');
+                return '<div class="playoff-match" onclick="Playoff.zobrazitDetail(\'' + Statistics.escapeAttr(key) + '\')" style="cursor:pointer">' +
+                    this.teamCard(r.tym1, '', cls(r.tym1), null, r.skore1) +
+                    '<div class="playoff-vs">vs</div>' +
+                    this.teamCard(r.tym2, '', cls(r.tym2), null, r.skore2) +
+                    '</div>';
+            }).join('');
+
+            return '<div class="rr-standings">' +
+                '<div class="rr-section-title">' + nazev + '</div>' +
+                '<table class="rr-table"><thead><tr>' +
+                '<th>#</th><th style="text-align:left">Tým</th>' +
+                '<th>U</th><th>V</th><th>R</th><th>P</th><th>Zápasy</th><th>Body</th>' +
+                '</tr></thead><tbody>' + rows + '</tbody></table>' +
+                '</div>' +
+                '<div class="rr-section-title">Výsledky – ' + nazev.toLowerCase() + '</div>' +
+                '<div style="display:flex;flex-direction:column;gap:10px;margin-bottom:24px">' + boxy + '</div>';
+        }).join('') + '</div>';
     },
 
     // Sjednoceny dispatcher pro tvar play-off pavouka podle konfigurace dane

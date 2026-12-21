@@ -30,7 +30,7 @@ const Matches = {
             if (!isNaN(aNum) && !isNaN(bNum)) return aNum - bNum;
             if (!isNaN(aNum)) return -1;
             if (!isNaN(bNum)) return 1;
-            const order = { 'RR': 0, 'QF': 1, 'SF': 2, '3M': 3, 'P3': 3, 'F': 4, 'P5': 5 };
+            const order = { 'RR': 0, 'QF': 1, 'SF': 2, '3M': 3, 'P3': 3, 'F': 4, 'P5': 5, 'NB': 6, 'NS': 7 };
             const aN = order[(a||'').toUpperCase()] ?? 99, bN = order[(b||'').toUpperCase()] ?? 99;
             return aN - bN;
         });
