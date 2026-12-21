@@ -303,6 +303,7 @@ const App = {
             this.prepnoutPohled('zakladni');
             window.scrollTo({ top: 0, behavior: 'smooth' });
         } else if (target === 'playoff') {
+            if (!Playoff.jeDostupne(this.aktualni_soutez)) return;
             this.prepnoutPohled('playoff');
             window.scrollTo({ top: 0, behavior: 'smooth' });
         } else if (target === 'vysledky') {
@@ -361,7 +362,7 @@ const App = {
         this.vybrana_kola.clear();
         this.aktualizovatSelecty();
 
-        this.aktualni_pohled = this._maPlayoffData(soutez) ? 'playoff' : 'zakladni';
+        this.aktualni_pohled = this._maPlayoffData(soutez) && Playoff.jeDostupne(soutez) ? 'playoff' : 'zakladni';
         this.aktualizovatPohledToggle();
 
         this.zobrazitData();
@@ -371,6 +372,8 @@ const App = {
     },
 
     prepnoutPohled(pohled) {
+        // play-off živé sezóny až po dohrání základní části (i při odkazu #extraliga/playoff)
+        if (pohled === 'playoff' && !Playoff.jeDostupne(this.aktualni_soutez)) pohled = 'zakladni';
         this.aktualni_pohled = pohled;
         this.aktualizovatPohledToggle();
 
@@ -419,6 +422,8 @@ const App = {
         const btnBaraze = document.getElementById('viewToggleBaraze');
         if (!btnZakladni || !btnPlayoff) return;
         btnPlayoff.textContent = this._nazevPlayoff();
+        const playoffDostupne = Playoff.jeDostupne(this.aktualni_soutez);
+        btnPlayoff.style.display = playoffDostupne ? '' : 'none';
 
         btnZakladni.classList.toggle('active', this.aktualni_pohled === 'zakladni');
         btnPlayoff.classList.toggle('active', this.aktualni_pohled === 'playoff');
@@ -429,7 +434,10 @@ const App = {
         const bnavZakladni = document.getElementById('bnav-zakladni');
         const bnavPlayoff  = document.getElementById('bnav-playoff');
         if (bnavZakladni) bnavZakladni.classList.toggle('active', this.aktualni_pohled !== 'playoff');
-        if (bnavPlayoff)  bnavPlayoff.classList.toggle('active', this.aktualni_pohled === 'playoff');
+        if (bnavPlayoff) {
+            bnavPlayoff.classList.toggle('active', this.aktualni_pohled === 'playoff');
+            bnavPlayoff.style.display = playoffDostupne ? '' : 'none';
+        }
     },
 
     toggleSekce(id) {

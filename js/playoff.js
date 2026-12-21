@@ -7,6 +7,32 @@ const Playoff = {
         return (konfig.serie && konfig.serie[soutez]) || DEFAULT;
     },
 
+    // Živá sezóna: záložka play-off se ukáže až po dohrání základní části
+    // (nebo jakmile jsou v datech první play-off utkání). Do té doby by
+    // pavouk sestavený z průběžné tabulky jen mátl. Historické ročníky vždy.
+    // 1. liga má společný pavouk pro Východ i Západ, takže musí být
+    // dohrané obě skupiny.
+    jeDostupne(soutez) {
+        if (App.aktualni_rocnik) return true;
+        const jeLiga = soutez === 'prvni-liga-vychod' || soutez === 'prvni-liga-zapad';
+        const skupiny = jeLiga ? ['prvni-liga-vychod', 'prvni-liga-zapad'] : [soutez];
+        const maPlayoffUtkani = skupiny.some(s => (Data.zapasy[s] || []).some(z => Statistics.isPlayoffKolo(z.kolo))) ||
+            (jeLiga && (Data.zapasy['prvni-liga-playoff'] || []).length > 0);
+        if (maPlayoffUtkani) return true;
+        return skupiny.every(s => this._jeZakladniCastDohrana(s));
+    },
+
+    // Základní část se hraje jednokolově (každý s každým jednou), takže je
+    // dohraná, když se odehrálo n·(n−1)/2 různých dvojic týmů.
+    _jeZakladniCastDohrana(soutez) {
+        const n = (Data.tymy[soutez] || []).length;
+        if (n < 2) return false;
+        const dvojice = new Set((Data.zapasy[soutez] || [])
+            .filter(z => !Statistics.isPlayoffKolo(z.kolo))
+            .map(z => [z.tymDomaci, z.tymHoste].sort().join('|')));
+        return dvojice.size >= n * (n - 1) / 2;
+    },
+
     zobrazitDetail(key) {
         const result = this._matchDetails[key];
         if (result) Modals.zobrazitDetailUtkani(result);

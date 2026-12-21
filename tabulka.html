@@ -729,6 +729,9 @@
             if (aktualni_pohled === 'baraze' && (!maBaraze || !jeExtraliga)) {
                 prepnoutPohled('zakladni');
             }
+            const playoffDostupne = Playoff.jeDostupne(aktualni_soutez);
+            document.getElementById('btnPlayoff').style.display = playoffDostupne ? '' : 'none';
+            if (aktualni_pohled === 'playoff' && !playoffDostupne) prepnoutPohled('zakladni');
         }
 
         // odkaz pod tabulkou vede rovnou na zvolenou ligu na hlavním webu
@@ -751,6 +754,8 @@
         }
 
         function prepnoutPohled(pohled) {
+            // play-off až po dohrání základní části
+            if (pohled === 'playoff' && !Playoff.jeDostupne(aktualni_soutez)) pohled = 'zakladni';
             aktualni_pohled = pohled;
             document.getElementById('btnZakladni').classList.toggle('active', pohled === 'zakladni');
             document.getElementById('btnPlayoff').classList.toggle('active', pohled === 'playoff');
