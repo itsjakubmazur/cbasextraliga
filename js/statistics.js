@@ -383,12 +383,20 @@ const Statistics = {
             if (domaciZapasy === hosteZapasy) {
                 out.domaciBody = bodovani.body.remiza; out.hosteBody = bodovani.body.remiza;
                 out.domaciVysledek = 'R'; out.hosteVysledek = 'R';
-            } else if (domaciZapasy > hosteZapasy) {
-                out.domaciBody = bodovani.body.vyhra; out.hosteBody = bodovani.body.prohra;
-                out.domaciVysledek = 'V'; out.hosteVysledek = 'P';
             } else {
-                out.hosteBody = bodovani.body.vyhra; out.domaciBody = bodovani.body.prohra;
-                out.hosteVysledek = 'V'; out.domaciVysledek = 'P';
+                // Rozpis 2018/19: utkání rozhodnuté nastaveným zápasem po 4:4
+                // (poražený má "pri" zápasů) se boduje jinak, např. 3:2 místo 4:1.
+                const n = bodovani.nastaveni;
+                const nastaveno = n && Math.min(domaciZapasy, hosteZapasy) === n.pri;
+                const vyhra = nastaveno ? n.vyhra : bodovani.body.vyhra;
+                const prohra = nastaveno ? n.prohra : bodovani.body.prohra;
+                if (domaciZapasy > hosteZapasy) {
+                    out.domaciBody = vyhra; out.hosteBody = prohra;
+                    out.domaciVysledek = 'V'; out.hosteVysledek = 'P';
+                } else {
+                    out.hosteBody = vyhra; out.domaciBody = prohra;
+                    out.hosteVysledek = 'V'; out.domaciVysledek = 'P';
+                }
             }
             return out;
         }

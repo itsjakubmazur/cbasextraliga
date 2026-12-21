@@ -23,7 +23,8 @@ const SERIE_GROUPS = [
 function describeBodovani(b) {
   if (!b) return '—';
   if (b.typ === 'win-draw-loss' && b.body) {
-    return `výhra ${b.body.vyhra}b · remíza ${b.body.remiza}b · prohra ${b.body.prohra}b`;
+    const nast = b.nastaveni ? ` · po nastaveném zápase ${b.nastaveni.vyhra}:${b.nastaveni.prohra}b` : '';
+    return `výhra ${b.body.vyhra}b · remíza ${b.body.remiza}b · prohra ${b.body.prohra}b${nast}`;
   }
   if (b.typ === 'margin-tiered' && b.tiers) {
     return b.tiers.map((t) => `${t.minZapasyVitez}+ výher → ${t.body[0]}:${t.body[1]}b`).join(' · ');

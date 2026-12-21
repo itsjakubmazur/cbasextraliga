@@ -73064,6 +73064,11 @@
               "vyhra": 4,
               "remiza": 0,
               "prohra": 1
+            },
+            "nastaveni": {
+              "pri": 4,
+              "vyhra": 3,
+              "prohra": 2
             }
           },
           "baraze": {
@@ -73073,6 +73078,11 @@
               "vyhra": 4,
               "remiza": 0,
               "prohra": 1
+            },
+            "nastaveni": {
+              "pri": 4,
+              "vyhra": 3,
+              "prohra": 2
             }
           },
           "prvni-liga-vychod": {
@@ -73215,8 +73225,8 @@
           ]
         },
         "bodovaniInfo": {
-          "extraliga": "<strong>Bodování:</strong> Výhra = 4b · Prohra = 1b · Za stavu 4:4 rozhodoval 9. zápas",
-          "baraze": "<strong>Bodování:</strong> Výhra = 4b · Prohra = 1b · Za stavu 4:4 rozhodoval 9. zápas",
+          "extraliga": "<strong>Bodování:</strong> Výhra = 4b · Prohra = 1b · Při 4:4 rozhoduje nastavený zápas: vítěz 3b, poražený 2b",
+          "baraze": "<strong>Bodování:</strong> Výhra = 4b · Prohra = 1b · Při 4:4 rozhoduje nastavený zápas: vítěz 3b, poražený 2b",
           "prvni-liga-vychod": "<strong>Bodování:</strong> Výhra (8:0–5:3) = 3b · Remíza (4:4) = 2b · Prohra (3:5–0:8) = 1b",
           "prvni-liga-zapad": "<strong>Bodování:</strong> Výhra (8:0–5:3) = 3b · Remíza (4:4) = 2b · Prohra (3:5–0:8) = 1b",
           "prvni-liga-playoff": "<strong>Bodování:</strong> Výhra (8:0–5:3) = 3b · Remíza (4:4) = 2b · Prohra (3:5–0:8) = 1b"

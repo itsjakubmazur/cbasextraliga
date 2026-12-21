@@ -82,3 +82,14 @@ test('pořadí: při shodě bodů, výher i rozdílu zápasů rozhoduje vzájemn
   const poradi = S.seraditTymyPodleTabulky(t);
   assert.ok(poradi.indexOf('A') < poradi.indexOf('B'), 'A je před B díky vzájemnému utkání: ' + poradi.join(', '));
 });
+
+test('bodování s nastaveným zápasem (rozpis 2018/19): 5:3 = 4:1, 5:4 = 3:2', () => {
+  const S = engine([
+    ...utkani('1.', 'A', 'B', ['3:0', '3:0', '3:0', '3:0', '3:0', '0:3', '0:3', '0:3']),
+    ...utkani('1.', 'C', 'D', ['3:0', '3:0', '3:0', '3:0', '0:3', '0:3', '0:3', '0:3', '0:3']),
+  ]);
+  const t = S.vypocitejTabulku('s', null, { bodovani: { s: { typ: 'win-draw-loss', remizaMozna: false,
+    body: { vyhra: 4, remiza: 0, prohra: 1 }, nastaveni: { pri: 4, vyhra: 3, prohra: 2 } } } });
+  assert.equal(t.A.body, 4); assert.equal(t.B.body, 1);
+  assert.equal(t.D.body, 3); assert.equal(t.C.body, 2);
+});
