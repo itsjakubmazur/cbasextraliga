@@ -64,7 +64,7 @@ const Modals = {
                     '<td class="stats-cell">' +
                         '<div style="font-size:0.8rem;font-weight:600;color:var(--text)">' + Statistics.escapeHtml(souperi) + '</div>' +
                         '<div style="font-size:0.68rem;color:var(--text2);margin-top:1px">' +
-                            '<span class="clickable" onclick="Modals.zobrazitDetailTymu(\'' + Statistics.escapeAttr(souperiTym) + '\')">' + Statistics.escapeHtml(souperiTym) + '</span>' +
+                            '<span class="clickable" onclick="Modals.zobrazitDetailTymu(\'' + Statistics.escapeAttr(souperiTym) + '\')">' + Statistics.escapeHtml(Statistics.nazev(souperiTym)) + '</span>' +
                             (partnerStr ? ' <span style="color:var(--muted)">' + Statistics.escapeHtml(partnerStr) + '</span>' : '') +
                         '</div>' +
                     '</td>' +

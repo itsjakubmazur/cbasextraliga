@@ -101,7 +101,7 @@ const Playoff = {
                 const r = tab[t];
                 return '<tr class="' + (kolo === 'NB' && i === 0 ? 'rr-winner-row' : '') + '">' +
                     '<td>' + (i + 1) + '</td>' +
-                    '<td>' + Statistics.escapeHtml(t) + '</td>' +
+                    '<td>' + Statistics.escapeHtml(Statistics.nazev(t)) + '</td>' +
                     '<td style="text-align:center">' + r.utkani + '</td>' +
                     '<td class="rr-win" style="text-align:center">' + r.vyhry + '</td>' +
                     '<td style="text-align:center">' + r.remizy + '</td>' +
@@ -224,13 +224,13 @@ const Playoff = {
             '<div class="baraze-teams">' +
             '<div class="baraze-team ' + t1Cls + '">' +
             '<span class="baraze-badge" title="1. liga">1L</span>' +
-            '<span class="baraze-team-name">' + Statistics.escapeHtml(serie.tym1) + '</span>' +
+            '<span class="baraze-team-name">' + Statistics.escapeHtml(Statistics.nazev(serie.tym1)) + '</span>' +
             (serie.skore1 !== undefined ? '<span class="playoff-series-score">' + serie.skore1 + '</span>' : '') +
             '</div>' +
             '<div class="baraze-vs">vs</div>' +
             '<div class="baraze-team ' + t2Cls + '">' +
             '<span class="baraze-badge" title="Extraliga">EL</span>' +
-            '<span class="baraze-team-name">' + Statistics.escapeHtml(serie.tym2) + '</span>' +
+            '<span class="baraze-team-name">' + Statistics.escapeHtml(Statistics.nazev(serie.tym2)) + '</span>' +
             (serie.skore2 !== undefined ? '<span class="playoff-series-score">' + serie.skore2 + '</span>' : '') +
             '</div>' +
             '</div>' +
@@ -243,7 +243,7 @@ const Playoff = {
 
     _renderBarazeSingleMatchVitez(vitez) {
         if (!vitez) return '';
-        return '<div class="baraze-winner-banner">✓ ' + Statistics.escapeHtml(vitez) + ' si vybojoval extraligovou příslušnost</div>';
+        return '<div class="baraze-winner-banner">✓ ' + Statistics.escapeHtml(Statistics.nazev(vitez)) + ' si vybojoval extraligovou příslušnost</div>';
     },
 
     _renderBarazeRoundRobin(zapasy) {
@@ -279,7 +279,7 @@ const Playoff = {
         const standingsRows = tymy.map((t, i) => {
             return '<tr class="' + (i === 0 ? 'rr-winner-row' : '') + '">' +
                 '<td>' + (i + 1) + '</td>' +
-                '<td>' + Statistics.escapeHtml(t) + '</td>' +
+                '<td>' + Statistics.escapeHtml(Statistics.nazev(t)) + '</td>' +
                 '<td style="text-align:center">' + (body[t].v + body[t].r + body[t].p) + '</td>' +
                 '<td class="rr-win" style="text-align:center">' + body[t].v + '</td>' +
                 (maRemizy ? '<td style="text-align:center">' + body[t].r + '</td>' : '') +
@@ -344,7 +344,7 @@ const Playoff = {
                 trzRes ? trzRes.skore1 + ':' + trzRes.skore2 : null,
                 trzRes
             ) +
-            (trzRes?.vitez ? '<div class="trzplace-winner">' + Statistics.escapeHtml(trzRes.vitez) + ' – 3. místo</div>' : '') +
+            (trzRes?.vitez ? '<div class="trzplace-winner">' + Statistics.escapeHtml(Statistics.nazev(trzRes.vitez)) + ' – 3. místo</div>' : '') +
             '</div>';
 
         return bracketHtml + trzHtml;
@@ -494,7 +494,7 @@ const Playoff = {
         // Group champion
         const final_ = (byColo['F'] || [])[0];
         if (final_?.vitez) {
-            html += '<div class="group-winner-banner">🏆 Vítěz ' + groupName + ': ' + Statistics.escapeHtml(final_.vitez) + '</div>';
+            html += '<div class="group-winner-banner">🏆 Vítěz ' + groupName + ': ' + Statistics.escapeHtml(Statistics.nazev(final_.vitez)) + '</div>';
         }
 
         html += '</div>';
@@ -630,7 +630,7 @@ const Playoff = {
             '<span class="playoff-seed">' + seed + '</span>' +
             confBadge +
             logoHtml +
-            '<span class="playoff-team-name clickable" onclick="event.stopPropagation();Modals.zobrazitDetailTymu(\'' + Statistics.escapeAttr(name) + '\')">' + Statistics.escapeHtml(name) + '</span>' +
+            '<span class="playoff-team-name clickable" onclick="event.stopPropagation();Modals.zobrazitDetailTymu(\'' + Statistics.escapeAttr(name) + '\')">' + Statistics.escapeHtml(Statistics.nazev(name)) + '</span>' +
             scoreHtml +
             '</div>';
     },
@@ -996,7 +996,7 @@ const Playoff = {
                 : '';
             return '<div class="playoff-team ' + cls + '">' +
                 '<span class="playoff-seed">P</span>' +
-                '<span class="playoff-team-name clickable" onclick="Modals.zobrazitDetailTymu(\'' + Statistics.escapeAttr(tym) + '\')">' + Statistics.escapeHtml(tym) + '</span>' +
+                '<span class="playoff-team-name clickable" onclick="Modals.zobrazitDetailTymu(\'' + Statistics.escapeAttr(tym) + '\')">' + Statistics.escapeHtml(Statistics.nazev(tym)) + '</span>' +
                 (result ? '<span class="playoff-series-score">' + (result.tym1 === tym ? result.skore1 : result.skore2) + '</span>' : '') +
                 placeBadge +
                 '</div>';
@@ -1023,7 +1023,7 @@ const Playoff = {
                 makeCard(tB, res, vitez === tB) +
                 '</div>' +
                 resultHtml +
-                (vitez ? '<div class="playoff-placement-result"><span class="placement-5">🥈 ' + Statistics.escapeHtml(vitez) + ' – 5. místo</span><span class="placement-7">  ' + Statistics.escapeHtml(porazeny) + ' – 7. místo</span></div>' : '') +
+                (vitez ? '<div class="playoff-placement-result"><span class="placement-5">🥈 ' + Statistics.escapeHtml(Statistics.nazev(vitez)) + ' – 5. místo</span><span class="placement-7">  ' + Statistics.escapeHtml(porazeny) + ' – 7. místo</span></div>' : '') +
             '</div>';
         };
 

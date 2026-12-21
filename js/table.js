@@ -70,7 +70,7 @@ const Table = {
                 '<tr class="lt-row" data-i="' + idx + '" data-tym="' + attr(tym) + '" tabindex="0" aria-expanded="false">' +
                 '<td class="lt-pos lt-z-' + (z.typ || 'none') + '"><span class="lt-posnum">' + (idx + 1) + '</span>' + deltaHtml + '</td>' +
                 '<td class="lt-l"><div class="lt-team">' + this.logoHtml(tym) +
-                    '<span class="lt-name"><span class="lt-name-full">' + esc(tym) + '</span><span class="lt-name-short">' + esc(Statistics.zkracenyNazev(tym)) + '</span></span></div></td>' +
+                    '<span class="lt-name"><span class="lt-name-full">' + esc(Statistics.nazev(tym)) + '</span><span class="lt-name-short">' + esc(Statistics.zkracenyNazev(tym)) + '</span></span></div></td>' +
                 '<td>' + t.utkani + '</td><td>' + t.vyhry + '</td>' +
                 (jePrvniLiga ? '<td>' + t.remizy + '</td>' : '') +
                 '<td>' + t.prohry + '</td>' +
@@ -87,7 +87,7 @@ const Table = {
             const vysledky = utkani.map(u => {
                 const [, m, d] = (u.datum || '').split('-').map(Number);
                 return '<tr><td class="lt-kolo">' + esc(u.kolo) + ' kolo</td><td class="lt-misto">' + (u.doma ? 'doma' : 'venku') + '</td>' +
-                    '<td class="lt-souper">' + this.logoHtml(u.souper) + '<span>' + esc(u.souper) + '</span>' +
+                    '<td class="lt-souper">' + this.logoHtml(u.souper) + '<span>' + esc(Statistics.nazev(u.souper)) + '</span>' +
                         (u.neschvaleno ? '<span class="lt-pending" title="Čeká na schválení svazem">neschváleno</span>' : '') + '</td>' +
                     '<td class="lt-kolo lt-datum">' + (d ? d + '. ' + m + '.' : '') + '</td>' +
                     '<td class="lt-skore ' + u.vysledek + '">' + u.nase + ':' + u.jejich + '</td></tr>';

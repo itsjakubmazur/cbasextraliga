@@ -72,7 +72,7 @@ const Champions = {
                 : '<div class="champions-season">' + Statistics.escapeHtml(v.sezona) + '</div>';
             return '<div class="champions-entry ' + highlightClass + '">' +
                 seasonHtml +
-                '<div class="champions-team">' + Statistics.escapeHtml(v.tym) + '</div>' +
+                '<div class="champions-team">' + Statistics.escapeHtml(historickyKlic ? Statistics.nazev(v.tym, historickyKlic) : v.tym) + '</div>' +
                 '</div>';
         }).join('');
 

@@ -74,9 +74,9 @@ const Matches = {
                     '<td class="p-2 match-datum-cell">' + (u.datum ? Statistics.formatDatum(u.datum, true) : '–') +
                         (u.zapasy.some(z => z.neschvaleno) ? '<span class="match-pending-badge" title="Výsledek ještě čeká na schválení svazem">neschváleno</span>' : '') +
                     '</td>' +
-                    '<td class="p-2 match-tym-cell match-tym-home clickable' + (dV > hV ? ' match-win' : '') + '" onclick="event.stopPropagation();Modals.zobrazitDetailTymu(\'' + Statistics.escapeAttr(u.tymDomaci) + '\')"><span class="match-tym">' + Statistics.escapeHtml(u.tymDomaci) + Table.logoHtml(u.tymDomaci) + '</span></td>' +
+                    '<td class="p-2 match-tym-cell match-tym-home clickable' + (dV > hV ? ' match-win' : '') + '" onclick="event.stopPropagation();Modals.zobrazitDetailTymu(\'' + Statistics.escapeAttr(u.tymDomaci) + '\')"><span class="match-tym">' + Statistics.escapeHtml(Statistics.nazev(u.tymDomaci)) + Table.logoHtml(u.tymDomaci) + '</span></td>' +
                     '<td class="match-score-band ' + vysledekClass + '">' + dV + ':' + hV + '</td>' +
-                    '<td class="p-2 match-tym-cell clickable' + (hV > dV ? ' match-win' : '') + '" onclick="event.stopPropagation();Modals.zobrazitDetailTymu(\'' + Statistics.escapeAttr(u.tymHoste) + '\')"><span class="match-tym">' + Table.logoHtml(u.tymHoste) + Statistics.escapeHtml(u.tymHoste) + '</span></td>' +
+                    '<td class="p-2 match-tym-cell clickable' + (hV > dV ? ' match-win' : '') + '" onclick="event.stopPropagation();Modals.zobrazitDetailTymu(\'' + Statistics.escapeAttr(u.tymHoste) + '\')"><span class="match-tym">' + Table.logoHtml(u.tymHoste) + Statistics.escapeHtml(Statistics.nazev(u.tymHoste)) + '</span></td>' +
                     '<td class="p-2 text-right"><span id="mtoggle-' + uIdx + '" class="match-toggle">' + Icons.chevronRight() + '</span></td>' +
                     '</tr>' +
                     '<tr id="utk-' + uIdx + '" style="display:none"><td colspan="5" class="p-0">' +

@@ -38,6 +38,15 @@ const Statistics = {
         'TJ Orlová-Lutyně':                'Orlová',
     },
 
+    // Dobový název týmu v daném ročníku (konfigurace.dobove_nazvy: dnešní název → tehdejší).
+    // Data, statistiky, loga a detail týmu dál používají dnešní název; tohle je jen pro zobrazení.
+    nazev(tym, rocnik) {
+        if (!tym || typeof Data === 'undefined') return tym;
+        const r = rocnik !== undefined ? rocnik : (typeof App !== 'undefined' ? App.aktualni_rocnik : null);
+        const mapa = (Data.getKonfigurace(r) || {}).dobove_nazvy;
+        return (mapa && mapa[tym]) || tym;
+    },
+
     zkracenyNazev(tym) {
         return this.KRATKE_NAZVY[tym] || tym;
     },

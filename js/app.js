@@ -595,7 +595,7 @@ const App = {
             ].filter(Boolean).join(', ');
             return '<li><button type="button" class="team-list-row" onclick="App.zobrazitRoster(\'' + Statistics.escapeAttr(tym) + '\')">' +
                 '<span class="team-list-pos">' + (idx + 1) + '.</span>' + Table.logoHtml(tym) +
-                '<span class="team-list-name">' + Statistics.escapeHtml(tym) + (meta ? '<span class="team-list-meta">' + meta + '</span>' : '') + '</span>' +
+                '<span class="team-list-name">' + Statistics.escapeHtml(Statistics.nazev(tym)) + (meta ? '<span class="team-list-meta">' + meta + '</span>' : '') + '</span>' +
                 '<span class="team-list-arrow" aria-hidden="true">' + Icons.chevronRight() + '</span>' +
                 '</button></li>';
         }).join('') + '</ul>';
@@ -665,7 +665,7 @@ const App = {
         const nadpis = document.getElementById('tymyViewNadpis');
         if (nadpis) nadpis.innerHTML =
             '<button onclick="App._renderTymyGrid()" class="roster-back-btn" title="Zpět na týmy">' + Icons.chevronRight() + '</button>' +
-            Statistics.escapeHtml(tym);
+            Statistics.escapeHtml(Statistics.nazev(tym));
 
         document.getElementById('tymyViewGrid').innerHTML = '<div class="overflow-x-auto">' + cardsHtml + '</div>';
     },
@@ -767,7 +767,7 @@ const App = {
         const radky = poradi.map(([pos, tym], i) =>
             '<li class="hero-row' + (i === 0 ? ' hero-row-champion' : '') + '" onclick="Modals.zobrazitDetailTymu(\'' + Statistics.escapeAttr(tym) + '\')">' +
             '<span class="hero-pos">' + pos + '.</span>' + Table.logoHtml(tym) +
-            '<span class="hero-name">' + Statistics.escapeHtml(tym) + (i === 0 ? '<span class="hero-label">Mistr extraligy ' + Statistics.escapeHtml(sezóna) + '</span>' : '') + '</span>' +
+            '<span class="hero-name">' + Statistics.escapeHtml(Statistics.nazev(tym)) + (i === 0 ? '<span class="hero-label">Mistr extraligy ' + Statistics.escapeHtml(sezóna) + '</span>' : '') + '</span>' +
             (i === 0 ? '<span class="hero-trophy" aria-hidden="true">' + Icons.trophy() + '</span>' : '') +
             '</li>'
         ).join('');

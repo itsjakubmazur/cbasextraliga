@@ -118,6 +118,7 @@
                 const data = await response.json();
                 const historickeKlice = new Set(Object.keys(data.historicke_rocniky || {}));
                 tymLoga = data.tymLoga || {};
+                historicke = data.historicke_rocniky || {};
                 const vitezove = [...(data.vitezove || [])];
                 const aktualni = deriveAktualniVitez(data);
                 if (aktualni) vitezove.unshift(aktualni);
@@ -140,6 +141,7 @@
         }
 
         let tymLoga = {};
+        let historicke = {};
 
         function logoHtml(tym) {
             const url = tymLoga[tym];
@@ -178,12 +180,14 @@
                 const klicSlash = v.sezona.replace('-', '/');
                 const historickyKlic = historickeKlice.has(klicDash) ? klicDash
                     : historickeKlice.has(klicSlash) ? klicSlash : null;
+                // V seznamu po sezonách dobový název, v součtu titulů dnešní
+                const dobovy = historickyKlic ? (((historicke[historickyKlic] || {}).konfigurace || {}).dobove_nazvy || {})[v.tym] : null;
                 const seasonHtml = historickyKlic
                     ? '<a class="champions-season-link" href="index.html#' + historickyKlic + '/extraliga">' + escapeHtml(v.sezona) + '</a>'
                     : escapeHtml(v.sezona);
                 return '<tr class="stats-row' + (nehrano ? ' roster-row-inactive' : '') + '">' +
                     '<td class="stats-cell champions-season">' + seasonHtml + '</td>' +
-                    '<td class="stats-cell stats-name">' + (nehrano ? escapeHtml(v.tym) : '<span class="match-tym">' + logoHtml(v.tym) + escapeHtml(v.tym) + '</span>') + '</td>' +
+                    '<td class="stats-cell stats-name">' + (nehrano ? escapeHtml(v.tym) : '<span class="match-tym">' + logoHtml(v.tym) + escapeHtml(dobovy || v.tym) + '</span>') + '</td>' +
                     '</tr>';
             }).join('');
         }

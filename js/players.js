@@ -41,7 +41,7 @@ const Players = {
                 '<span class="top3-pos">' + (idx + 1) + '</span>' +
                 Table.logoHtml(tymNazev) +
                 '<span class="top3-who"><span class="top3-name">' + Statistics.escapeHtml(hrac) + '</span>' +
-                '<span class="top3-team">' + Statistics.escapeHtml(tymNazev) + ', ' + s.vyhry + ' výher z ' + s.zapasy + '</span></span>' +
+                '<span class="top3-team">' + Statistics.escapeHtml(Statistics.nazev(tymNazev)) + ', ' + s.vyhry + ' výher z ' + s.zapasy + '</span></span>' +
                 '<span class="top3-metric">' + winRate.replace('.', ',') + ' %</span>' +
                 '</button>';
         }).join('');
@@ -133,7 +133,7 @@ const Players = {
             return '<tr class="stats-row">' +
                 '<td class="stats-cell stats-pos">' + (idx + 1) + '</td>' +
                 '<td class="stats-cell stats-name clickable" onclick="Modals.zobrazitDetailHrace(\'' + Statistics.escapeAttr(hrac) + '\')">' + Statistics.escapeHtml(hrac) + '</td>' +
-                '<td class="stats-cell stats-team clickable" onclick="Modals.zobrazitDetailTymu(\'' + Statistics.escapeAttr(nejTym) + '\')">' + Statistics.escapeHtml(nejTym) + '</td>' +
+                '<td class="stats-cell stats-team clickable" onclick="Modals.zobrazitDetailTymu(\'' + Statistics.escapeAttr(nejTym) + '\')">' + Statistics.escapeHtml(Statistics.nazev(nejTym)) + '</td>' +
                 '<td class="stats-cell stats-num">' + s.zapasy + '</td>' +
                 '<td class="stats-cell stats-num stats-win">' + s.vyhry + '</td>' +
                 '<td class="stats-cell stats-num stats-loss">' + s.prohry + '</td>' +
@@ -236,7 +236,7 @@ const Players = {
             return '<tr class="stats-row">' +
                 '<td class="stats-cell stats-pos">' + (idx + 1) + '</td>' +
                 '<td class="stats-cell stats-name">' + Statistics.escapeHtml(hrac) + '</td>' +
-                '<td class="stats-cell stats-team">' + Statistics.escapeHtml(nejTym) + '</td>' +
+                '<td class="stats-cell stats-team">' + Statistics.escapeHtml(Statistics.nazev(nejTym)) + '</td>' +
                 '<td class="stats-cell stats-num">' + s.zapasy + '</td>' +
                 '<td class="stats-cell stats-num stats-win">' + s.vyhry + '</td>' +
                 '<td class="stats-cell stats-num stats-loss">' + s.prohry + '</td>' +

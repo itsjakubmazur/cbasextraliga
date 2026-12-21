@@ -73623,7 +73623,12 @@
             ]
           }
         },
-        "razeni": "zapasy-sety-mice"
+        "razeni": "zapasy-sety-mice",
+        "dobove_nazvy": {
+          "BK 1973 Benátky nad Jizerou": "BK 1973 DELTACAR Benátky nad Jizerou",
+          "SK Brno Slatina": "SK STAVOS Brno Slatina",
+          "Sokol Radotín Meteor Praha B": "Sokol Meteor Praha Radotín B"
+        }
       },
       "soupisky": {}
     },
@@ -83290,7 +83295,11 @@
             "vzajemneZeZakladni": true
           }
         },
-        "razeni": "zapasy-sety-mice"
+        "razeni": "zapasy-sety-mice",
+        "dobove_nazvy": {
+          "BK 1973 Benátky nad Jizerou": "BK 1973 DELTACAR Benátky nad Jizerou",
+          "SK Brno Slatina": "SK STAVOS Brno Slatina"
+        }
       },
       "soupisky": {}
     },
@@ -95038,7 +95047,10 @@
             ]
           }
         },
-        "razeni": "zapasy-sety-mice"
+        "razeni": "zapasy-sety-mice",
+        "dobove_nazvy": {
+          "BK 1973 Benátky nad Jizerou": "BK 1973 DELTACAR Benátky nad Jizerou"
+        }
       },
       "soupisky": {}
     },
@@ -106197,7 +106209,10 @@
             ]
           }
         },
-        "razeni": "zapasy-sety-mice"
+        "razeni": "zapasy-sety-mice",
+        "dobove_nazvy": {
+          "BK 1973 Benátky nad Jizerou": "BK 73 DELTACAR Benátky nad Jizerou"
+        }
       },
       "soupisky": {}
     },
@@ -117973,7 +117988,10 @@
             "vseZeZakladni": true
           }
         },
-        "razeni": "zapasy-sety-mice"
+        "razeni": "zapasy-sety-mice",
+        "dobove_nazvy": {
+          "BK 1973 Benátky nad Jizerou": "BK 73 DELTACAR Benátky nad Jizerou"
+        }
       },
       "soupisky": {}
     },
@@ -129687,7 +129705,12 @@
             ]
           }
         },
-        "razeni": "zapasy-sety-mice"
+        "razeni": "zapasy-sety-mice",
+        "dobove_nazvy": {
+          "TJ Sokol Brno-Jehnice": "TJ Sokol Veselý Brno-Jehnice",
+          "TJ Sokol Brno-Jehnice B": "TJ Sokol Veselý Brno-Jehnice B",
+          "BK 1973 Benátky nad Jizerou": "BK 73 DELTACAR Benátky nad Jizerou"
+        }
       },
       "soupisky": {}
     },
@@ -140830,7 +140853,12 @@
             "nazev": "Nadstavba o 1. místo"
           }
         },
-        "razeni": "zapasy-sety-mice"
+        "razeni": "zapasy-sety-mice",
+        "dobove_nazvy": {
+          "TJ Sokol Brno-Jehnice": "TJ Sokol Veselý Brno-Jehnice",
+          "TJ Sokol Brno-Jehnice B": "TJ Sokol Veselý Brno-Jehnice B",
+          "BK 1973 Benátky nad Jizerou": "BK 73 DELTACAR spedition Benátky nad Jizerou"
+        }
       },
       "soupisky": {}
     },
@@ -151973,7 +152001,19 @@
             "nazev": "Nadstavba o 1. místo"
           }
         },
-        "razeni": "zapasy-sety-mice"
+        "razeni": "zapasy-sety-mice",
+        "dobove_nazvy": {
+          "TJ Sokol Brno-Jehnice": "TJ Sokol Veselý Jehnice",
+          "TJ Sokol Brno-Jehnice B": "TJ Sokol Veselý Jehnice B",
+          "TJ Sokol Brno-Jehnice C": "TJ Sokol Veselý Brno C",
+          "BK 1973 Benátky nad Jizerou": "BK 1973 DELTACAR Benátky nad Jizerou",
+          "Sokol Radotín Meteor Praha": "Sokol Meteor Praha-Radotín",
+          "TJ Astra ZM Praha": "TJ Astra Praha",
+          "TJ Astra ZM Praha B": "TJ Astra Praha B",
+          "BK TU v Liberci": "VSK Slavia TU Liberec",
+          "TJ Sokol Doubravka": "TJ Sokol Plzeň-Doubravka",
+          "SKB Český Krumlov": "SK Badminton Český Krumlov"
+        }
       },
       "soupisky": {}
     },
@@ -163152,7 +163192,20 @@
             "nazev": "Nadstavba o 1. místo"
           }
         },
-        "razeni": "zapasy-sety-mice"
+        "razeni": "zapasy-sety-mice",
+        "dobove_nazvy": {
+          "TJ Sokol Brno-Jehnice": "Sokol Veselý Brno-Jehnice",
+          "TJ Sokol Brno-Jehnice B": "Sokol Veselý Brno-Jehnice B",
+          "TJ Sokol Dobruška": "Sokol Dobruška",
+          "TJ Sokol Dobruška B": "Sokol Dobruška B",
+          "BK 1973 Benátky nad Jizerou": "BK 73 Deltacar Benátky nad Jizerou",
+          "BK 1973 Benátky nad Jizerou B": "BK 73 Deltacar Benátky nad Jizerou B",
+          "TJ Sokol Doubravka": "Sokol Plzeň-Doubravka",
+          "BaC Kladno": "BaC Esiko Kladno",
+          "BaC Kladno B": "BaC Esiko Kladno B",
+          "BK Kopřivnice": "BK Tatra Kopřivnice",
+          "BK TU v Liberci": "VSK Slavia TU Liberec"
+        }
       },
       "soupisky": {}
     },
@@ -174331,7 +174384,19 @@
             "nazev": "Nadstavba o 1. místo"
           }
         },
-        "razeni": "zapasy-sety-mice"
+        "razeni": "zapasy-sety-mice",
+        "dobove_nazvy": {
+          "TJ Sokol Brno-Jehnice": "Sokol Veselý Brno-Jehnice",
+          "TJ Sokol Brno-Jehnice B": "Sokol Veselý Brno-Jehnice B",
+          "TJ Sokol Dobruška": "Sokol Dobruška",
+          "TJ Sokol Dobruška B": "Sokol Dobruška B",
+          "BK 1973 Benátky nad Jizerou": "BK 73 Deltacar Benátky nad Jizerou",
+          "TJ Sokol Doubravka": "Sokol Plzeň-Doubravka",
+          "BaC Kladno": "BaC Esiko Kladno",
+          "BK Kopřivnice": "BK Tatra Kopřivnice",
+          "BK Kopřivnice B": "BK Tatra Kopřivnice B",
+          "BK TU v Liberci": "TJ Slavia TU Liberec"
+        }
       },
       "soupisky": {}
     },
@@ -177975,7 +178040,15 @@
             ]
           }
         },
-        "razeni": "zapasy-sety-mice"
+        "razeni": "zapasy-sety-mice",
+        "dobove_nazvy": {
+          "BK 1973 Benátky nad Jizerou": "BK 1973 Deltacar Benátky nad Jizerou",
+          "Sokol Radotín Meteor Praha": "Sokol Radotín Meteor OTEC Praha",
+          "Sokol Radotín Meteor Praha B": "Sokol Radotín Meteor OTEC Praha B",
+          "TJ Sokol Dobruška": "Sokol Dobruška",
+          "TJ Sokol Brno-Jehnice": "Sokol Brno-Jehnice",
+          "TJ Astra ZM Praha": "Astra ZM Praha"
+        }
       },
       "soupisky": {}
     },
@@ -181896,7 +181969,17 @@
             ]
           }
         },
-        "razeni": "zapasy-sety-mice"
+        "razeni": "zapasy-sety-mice",
+        "dobove_nazvy": {
+          "BK 1973 Benátky nad Jizerou": "BK 73 Deltacar Benátky nad Jizerou",
+          "Sokol Radotín Meteor Praha": "Sokol Radotín Meteor OTEC Praha",
+          "Sokol Radotín Meteor Praha B": "Sokol Radotín Meteor OTEC Praha B",
+          "TJ Sokol Dobruška": "Sokol Dobruška",
+          "TJ Sokol Dobruška B": "Sokol Dobruška B",
+          "BK TU v Liberci": "VSK Slavia TU Liberec",
+          "TJ Sokol Brno-Jehnice": "Sokol Brno-Jehnice",
+          "TJ Astra ZM Praha": "Astra ZM Praha"
+        }
       },
       "soupisky": {}
     },
@@ -185793,7 +185876,17 @@
             ]
           }
         },
-        "razeni": "zapasy-sety-mice"
+        "razeni": "zapasy-sety-mice",
+        "dobove_nazvy": {
+          "BK 1973 Benátky nad Jizerou": "BK 73 Deltacar Benátky nad Jizerou",
+          "Sokol Radotín Meteor Praha": "Sokol Radotín Meteor OTEC Praha",
+          "Sokol Radotín Meteor Praha B": "Sokol Radotín Meteor OTEC Praha B",
+          "TJ Sokol Dobruška": "Sokol Dobruška",
+          "TJ Sokol Dobruška B": "Sokol Dobruška B",
+          "BK TU v Liberci": "VSK Slavia TU Liberec",
+          "TJ Sokol Brno-Jehnice": "Sokol Brno-Jehnice",
+          "USK Plzeň": "USK Zentiva Plzeň"
+        }
       },
       "soupisky": {}
     },
@@ -191826,7 +191919,17 @@
             ]
           }
         },
-        "razeni": "zapasy-sety-mice"
+        "razeni": "zapasy-sety-mice",
+        "dobove_nazvy": {
+          "BK 1973 Benátky nad Jizerou": "BK Karbo Deltacar Benátky nad Jizerou",
+          "Sokol Radotín Meteor Praha": "Sokol Radotín Meteor Praha",
+          "TJ Sokol Dobruška": "Sokol Dobruška",
+          "BK TU v Liberci": "Slavia TU Liberec",
+          "USK Plzeň": "USK CAC Plzeň",
+          "SK Prosek Praha": "ČKD Kompresory Praha",
+          "Spoje Praha": "TJ Spoje Praha",
+          "BK Kopřivnice": "BK Tatra Kopřivnice"
+        }
       },
       "soupisky": {}
     },
@@ -197551,7 +197654,16 @@
             ]
           }
         },
-        "razeni": "zapasy-sety-mice"
+        "razeni": "zapasy-sety-mice",
+        "dobove_nazvy": {
+          "BK 1973 Benátky nad Jizerou": "BK 73 Deltacar Benátky nad Jizerou",
+          "Sokol Radotín Meteor Praha": "Sokol Radotín Meteor OTEC Praha",
+          "TJ Sokol Dobruška": "Sokol Dobruška",
+          "BK TU v Liberci": "VSK Slavia TU Liberec",
+          "USK Plzeň": "USK CAC Plzeň",
+          "SK Prosek Praha": "ČKD Kompresory Praha",
+          "Spoje Praha": "TJ Spoje Praha"
+        }
       },
       "soupisky": {}
     },
@@ -201936,7 +202048,15 @@
             ]
           }
         },
-        "razeni": "zapasy-sety-mice"
+        "razeni": "zapasy-sety-mice",
+        "dobove_nazvy": {
+          "BK 1973 Benátky nad Jizerou": "BK 73 Deltacar Benátky nad Jizerou",
+          "Sokol Radotín Meteor Praha": "Sokol Radotín Meteor OTEC Praha",
+          "TJ Sokol Dobruška": "Sokol Dobruška",
+          "BK TU v Liberci": "Slavia TU Liberec",
+          "USK Plzeň": "USK CAC Plzeň",
+          "SK Prosek Praha": "ČKD Kompresory Praha"
+        }
       },
       "soupisky": {}
     },
@@ -207945,7 +208065,16 @@
             ]
           }
         },
-        "razeni": "zapasy-sety-mice"
+        "razeni": "zapasy-sety-mice",
+        "dobove_nazvy": {
+          "BK 1973 Benátky nad Jizerou": "BK Deltacar Benátky nad Jizerou",
+          "Sokol Radotín Meteor Praha": "Sokol Radotín Meteor OTEC Praha",
+          "Sokol Radotín Meteor Praha B": "Sokol Radotín Meteor OTEC Praha B",
+          "TJ Sokol Dobruška": "Sokol Dobruška",
+          "BK TU v Liberci": "Slavia TU Liberec",
+          "USK Plzeň": "USK Zentiva Plzeň",
+          "TJ Sokol Brno-Jehnice": "Sokol Brno-Jehnice"
+        }
       },
       "soupisky": {}
     },
@@ -211710,7 +211839,16 @@
             ]
           }
         },
-        "razeni": "zapasy-sety-mice"
+        "razeni": "zapasy-sety-mice",
+        "dobove_nazvy": {
+          "BK 1973 Benátky nad Jizerou": "BK 73 Deltacar Benátky nad Jizerou",
+          "Sokol Radotín Meteor Praha": "Sokol Radotín Meteor OTEC Praha",
+          "Sokol Radotín Meteor Praha B": "Sokol Radotín Meteor OTEC Praha B",
+          "TJ Sokol Dobruška": "Sokol Dobruška",
+          "TJ Sokol Brno-Jehnice": "Sokol Brno-Jehnice",
+          "TJ Astra ZM Praha": "Astra ZM Praha",
+          "BK Kopřivnice": "BK Tatra Kopřivnice"
+        }
       },
       "soupisky": {}
     },
@@ -215330,7 +215468,15 @@
             ]
           }
         },
-        "razeni": "zapasy-sety-mice"
+        "razeni": "zapasy-sety-mice",
+        "dobove_nazvy": {
+          "BK 1973 Benátky nad Jizerou": "BK 73 Deltacar Benátky nad Jizerou",
+          "Sokol Radotín Meteor Praha": "Sokol Radotín Meteor OTEC Praha",
+          "TJ Sokol Dobruška": "Sokol Dobruška",
+          "BK TU v Liberci": "VSK Slavia TU Liberec",
+          "TJ Sokol Brno-Jehnice": "Sokol Brno-Jehnice",
+          "TJ Astra ZM Praha": "Astra ZM Praha"
+        }
       },
       "soupisky": {}
     }
