@@ -64,7 +64,7 @@ const Playoff = {
     // dolní "o sestup" (kola NB / NS). Každá část má vlastní tabulku jen
     // z utkání nadstavby, pod ní výsledky utkání.
     renderNadstavba(soutez) {
-        // konfigurace.nadstavba[kolo] = { nazev, vzajemneZeZakladni } - např. play down
+        // konfigurace.nadstavba[kolo] = { nazev, vzajemneZeZakladni, vseZeZakladni } - např. play down
         // 2019/20, kde se do tabulky počítala i vzájemná utkání ze základní části.
         const nastaveni = Data.getKonfigurace(App.aktualni_rocnik).nadstavba || {};
         const casti = [['NB', 'Nadstavba o baráž'], ['NS', 'Nadstavba o sestup']];
@@ -75,7 +75,15 @@ const Playoff = {
             const cfg = nastaveni[kolo] || {};
             const nazev = cfg.nazev || vychoziNazev;
             let tab;
-            if (cfg.vzajemneZeZakladni) {
+            if (cfg.vseZeZakladni) {
+                // rozpis 2015/16: do nadstavby se započítávají všechny výsledky ze základní části
+                const tymy = new Set(zapasy.flatMap(z => [z.tymDomaci, z.tymHoste]));
+                const kola = [...new Set((Data.zapasy[soutez] || []).map(z => z.kolo))]
+                    .filter(k => k === kolo || !Statistics.isPlayoffKolo(k));
+                const cela = Statistics.vypocitejTabulku(soutez, null, null, kola);
+                tab = {};
+                Object.keys(cela).forEach(t => { if (tymy.has(t)) tab[t] = cela[t]; });
+            } else if (cfg.vzajemneZeZakladni) {
                 const tymy = new Set(zapasy.flatMap(z => [z.tymDomaci, z.tymHoste]));
                 const kola = [...new Set((Data.zapasy[soutez] || []).map(z => z.kolo))]
                     .filter(k => k === kolo || !Statistics.isPlayoffKolo(k));
@@ -119,7 +127,8 @@ const Playoff = {
 
             return '<div class="rr-standings">' +
                 '<div class="rr-section-title">' + nazev + '</div>' +
-                (cfg.vzajemneZeZakladni ? '<div style="font-size:0.75rem;color:var(--muted);margin:-4px 0 8px">Včetně vzájemných utkání ze základní části</div>' : '') +
+                (cfg.vseZeZakladni ? '<div style="font-size:0.75rem;color:var(--muted);margin:-4px 0 8px">Včetně všech výsledků ze základní části</div>'
+                    : cfg.vzajemneZeZakladni ? '<div style="font-size:0.75rem;color:var(--muted);margin:-4px 0 8px">Včetně vzájemných utkání ze základní části</div>' : '') +
                 '<table class="rr-table"><thead><tr>' +
                 '<th>#</th><th style="text-align:left">Tým</th>' +
                 '<th>U</th><th>V</th><th>R</th><th>P</th><th>Zápasy</th><th>Body</th>' +
