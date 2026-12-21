@@ -404,7 +404,13 @@ const App = {
     },
 
     _nazevPlayoff() {
-        return this._maNadstavbu(this.aktualni_soutez) ? 'Nadstavba' : 'Play-off';
+        const zapasy = Data.zapasy[this.aktualni_soutez] || [];
+        if (zapasy.some(z => z.kolo === 'NB')) return 'Nadstavba';
+        // jen play down bez play off (2019/20)
+        const jenNS = zapasy.some(z => z.kolo === 'NS') &&
+            !zapasy.some(z => Statistics.isPlayoffKolo(z.kolo) && z.kolo !== 'NS');
+        if (jenNS) return ((Data.getKonfigurace(this.aktualni_rocnik).nadstavba || {}).NS || {}).nazev || 'Nadstavba';
+        return 'Play-off';
     },
 
     aktualizovatPohledToggle() {

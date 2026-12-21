@@ -431,8 +431,9 @@ const Statistics = {
     },
 
     // jenKola: tabulka jen z utkání těchto kol (např. ['NB'] pro nadstavbu
-    // 1. ligy 2010–2020); bez něj se počítá základní část.
-    vypocitejTabulku(aktualni_soutez, doKola = null, konfig = null, jenKola = null) {
+    // 1. ligy 2010–2020); bez něj se počítá základní část. jenTymy (Set):
+    // jen utkání, kde hrají oba týmy z množiny (vzájemná utkání).
+    vypocitejTabulku(aktualni_soutez, doKola = null, konfig = null, jenKola = null, jenTymy = null) {
         const tabulka = {};
         const utkani = {};
         const odehranaUtkani = []; // pro kritérium vzájemných utkání
@@ -441,6 +442,7 @@ const Statistics = {
             || (aktualni_soutez.includes('prvni-liga') ? this._FALLBACK_BODOVANI.prvniLiga : this._FALLBACK_BODOVANI.extraliga);
 
         Data.zapasy[aktualni_soutez].forEach(zapas => {
+            if (jenTymy && !(jenTymy.has(zapas.tymDomaci) && jenTymy.has(zapas.tymHoste))) return;
             if (jenKola) { if (!jenKola.includes(zapas.kolo)) return; }
             // Skip playoff matches in regular season table
             else if (this.isPlayoffKolo(zapas.kolo)) return;

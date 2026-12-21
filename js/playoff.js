@@ -15,11 +15,21 @@ const Playoff = {
     render(aktualni_soutez) {
         const container = document.getElementById('playoffObsah');
         if (!container) return;
-        if (App._maNadstavbu(aktualni_soutez)) {
+        const zapasy = Data.zapasy[aktualni_soutez] || [];
+        if (zapasy.some(z => z.kolo === 'NB')) {
             container.innerHTML = this.renderNadstavba(aktualni_soutez);
             return;
         }
         const typ = aktualni_soutez.includes('prvni-liga') ? 'liga' : 'extraliga';
+        // 2019/20: play off Up (pavouk) + play down (tabulka, kolo NS)
+        if (zapasy.some(z => z.kolo === 'NS')) {
+            // pavouk jen pokud se play off Up hrálo (2019/20 ho zrušil covid)
+            const hraloSe = ['prvni-liga-vychod', 'prvni-liga-zapad', 'prvni-liga-playoff'].some(s =>
+                (Data.zapasy[s] || []).some(z => Statistics.isPlayoffKolo(z.kolo) && z.kolo !== 'NS' && z.kolo !== 'NB'));
+            container.innerHTML = (hraloSe ? this.renderByKonfigurace(typ) + '<div style="margin-top:24px"></div>' : '') +
+                this.renderNadstavba(aktualni_soutez);
+            return;
+        }
         container.innerHTML = this.renderByKonfigurace(typ);
     },
 
@@ -28,12 +38,25 @@ const Playoff = {
     // dolní "o sestup" (kola NB / NS). Každá část má vlastní tabulku jen
     // z utkání nadstavby, pod ní výsledky utkání.
     renderNadstavba(soutez) {
+        // konfigurace.nadstavba[kolo] = { nazev, vzajemneZeZakladni } - např. play down
+        // 2019/20, kde se do tabulky počítala i vzájemná utkání ze základní části.
+        const nastaveni = Data.getKonfigurace(App.aktualni_rocnik).nadstavba || {};
         const casti = [['NB', 'Nadstavba o baráž'], ['NS', 'Nadstavba o sestup']];
         const serieCfg = this._aktualniSerieConfig(soutez);
-        return '<div class="baraze-wrapper">' + casti.map(([kolo, nazev]) => {
+        return '<div class="baraze-wrapper">' + casti.map(([kolo, vychoziNazev]) => {
             const zapasy = (Data.zapasy[soutez] || []).filter(z => z.kolo === kolo);
             if (zapasy.length === 0) return '';
-            const tab = Statistics.vypocitejTabulku(soutez, null, null, [kolo]);
+            const cfg = nastaveni[kolo] || {};
+            const nazev = cfg.nazev || vychoziNazev;
+            let tab;
+            if (cfg.vzajemneZeZakladni) {
+                const tymy = new Set(zapasy.flatMap(z => [z.tymDomaci, z.tymHoste]));
+                const kola = [...new Set((Data.zapasy[soutez] || []).map(z => z.kolo))]
+                    .filter(k => k === kolo || !Statistics.isPlayoffKolo(k));
+                tab = Statistics.vypocitejTabulku(soutez, null, null, kola, tymy);
+            } else {
+                tab = Statistics.vypocitejTabulku(soutez, null, null, [kolo]);
+            }
             const tymy = Statistics.seraditTymyPodleTabulky(tab);
             const rows = tymy.map((t, i) => {
                 const r = tab[t];
@@ -70,6 +93,7 @@ const Playoff = {
 
             return '<div class="rr-standings">' +
                 '<div class="rr-section-title">' + nazev + '</div>' +
+                (cfg.vzajemneZeZakladni ? '<div style="font-size:0.75rem;color:var(--muted);margin:-4px 0 8px">Včetně vzájemných utkání ze základní části</div>' : '') +
                 '<table class="rr-table"><thead><tr>' +
                 '<th>#</th><th style="text-align:left">Tým</th>' +
                 '<th>U</th><th>V</th><th>R</th><th>P</th><th>Zápasy</th><th>Body</th>' +
