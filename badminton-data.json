@@ -5117,7 +5117,7 @@
       "tym": "SK Brno Slatina"
     }
   ],
-  "datum": "2026-12-21T21:42:54.857Z",
+  "datum": "2026-12-22T01:56:16.199Z",
   "historicke_rocniky": {
     "2024/25": {
       "konfigurace": {
@@ -216529,6 +216529,12 @@
           "poradiCtyrhra": 2
         },
         {
+          "jmeno": "Vícen Jarolím",
+          "pohlavi": "M",
+          "poradi": 7,
+          "poradiCtyrhra": 7
+        },
+        {
           "jmeno": "Dobešová Markéta",
           "pohlavi": "Z"
         },
@@ -216543,11 +216549,6 @@
         {
           "jmeno": "Slobodová Natália",
           "pohlavi": "Z"
-        },
-        {
-          "jmeno": "Vícen Jarolím",
-          "pohlavi": "M",
-          "nahradnik": true
         }
       ],
       "SK Unity Brno B": [
@@ -217349,6 +217350,10 @@
           "poradiCtyrhra": 1
         },
         {
+          "jmeno": "Knotková Barbora",
+          "pohlavi": "Z"
+        },
+        {
           "jmeno": "Mikelová Kateřina",
           "pohlavi": "Z"
         },
@@ -217359,11 +217364,6 @@
         {
           "jmeno": "Kovář Milan",
           "pohlavi": "M",
-          "nahradnik": true
-        },
-        {
-          "jmeno": "Knotková Barbora",
-          "pohlavi": "Z",
           "nahradnik": true
         }
       ]
